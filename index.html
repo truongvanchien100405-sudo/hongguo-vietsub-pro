@@ -868,10 +868,16 @@ th{background:rgba(255,255,255,.04);color:#c9c6d6;font-size:11px}
    tr.innerHTML = '<td><b>' + esc(u.username) + '</b></td><td>' + esc(u.role) + '</td><td>' + money(u.balance) + '</td>' +
      '<td>' + money(u.totalDeposited) + '</td><td>' + (u.locked ? "Khóa" : "OK") + '</td><td style="display:flex;gap:6px"></td>';
    var td = tr.lastElementChild;
-   var add = document.createElement("button"); add.className="gold"; add.type="button"; add.textContent="+50k";
-   add.onclick = function(){ adj(u.username, 50000); };
-   var sub = document.createElement("button"); sub.className="secondary"; sub.type="button"; sub.textContent="-50k";
-   sub.onclick = function(){ adj(u.username, -50000); };
+   var add = document.createElement("button"); add.className="gold"; add.type="button"; add.textContent="+ Tiền";
+add.onclick = function(){
+ var v = Number(prompt("Nhập số tiền muốn CỘNG cho " + u.username + " (VNĐ):", "50000"));
+ if (v > 0) adj(u.username, v);
+};
+var sub = document.createElement("button"); sub.className="secondary"; sub.type="button"; sub.textContent="- Tiền";
+sub.onclick = function(){
+ var v = Number(prompt("Nhập số tiền muốn TRỪ của " + u.username + " (VNĐ):", "50000"));
+ if (v > 0) adj(u.username, -v);
+};
    td.appendChild(add); td.appendChild(sub);
    if (u.role !== "admin"){
     var lk = document.createElement("button"); lk.className="secondary"; lk.type="button"; lk.textContent=u.locked?"Mở":"Khóa";
