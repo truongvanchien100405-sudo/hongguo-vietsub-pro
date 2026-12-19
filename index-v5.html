@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050508">
+<title>HONGGUO PRO | TV CHIẾN TD</title>
+<style>
+:root{
+ --bg:#050508;
+ --surface:rgba(16,16,24,.72);
+ --surface-solid:#0f0f17;
+ --surface-2:rgba(24,24,36,.8);
+ --stroke:rgba(255,255,255,.08);
+ --stroke-bright:rgba(255,255,255,.16);
+ --text:#f5f4f8;
+ --muted:#9594a3;
+ --red:#ff2e5b;
+ --red2:#ff6b8b;
+ --violet:#7c3aed;
+ --cyan:#22d3ee;
+ --gold:#f5c451;
+ --gold2:#fff0b5;
+ --green:#34d399;
+ --radius:24px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--text);
+ font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ background:var(--bg);
+ min-height:100vh;overflow-x:hidden;
+ padding-bottom:env(safe-area-inset-bottom)
+}
+
+/* Ambient Cinematic Background */
+.bg-mesh{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
+ background:
+  radial-gradient(60rem 40rem at 8% -10%, rgba(255,46,91,.18), transparent 60%),
+  radial-gradient(50rem 36rem at 92% 8%, rgba(124,58,237,.16), transparent 60%),
+  radial-gradient(45rem 35rem at 50% 105%, rgba(34,211,238,.08), transparent 60%),
+  #050508
+}
+.bg-grid{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:
+  linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+ background-size:56px 56px;
+ -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+ mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%)
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{
+ width:min(1340px,100%);margin:0 auto;
+ padding:18px clamp(14px,3vw,36px) 72px
+}
+
+/* Floating Glass Navbar */
+header{
+ position:sticky;top:12px;z-index:40;
+ display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+ padding:11px 16px;border-radius:20px;
+ background:rgba(12,12,19,.72);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border:1px solid var(--stroke);
+ box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+ width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:20px;
+ background:linear-gradient(145deg,#ff2e5b,#6d28d9);
+ box-shadow:0 8px 26px rgba(255,46,91,.35), inset 0 1px 0 rgba(255,255,255,.35)
+}
+.brand h1{
+ margin:0;font-size:clamp(15px,2vw,18px);font-weight:900;letter-spacing:1.2px;white-space:nowrap;
+ background:linear-gradient(90deg,#ffffff,#d8d4e8);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.brand small{
+ display:block;color:var(--red2);font-size:9px;letter-spacing:2.4px;font-weight:800;margin-top:2px
+}
+.right-hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;justify-content:flex-end}
+#authBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status{
+ display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+ font-size:10px;font-weight:800;letter-spacing:.7px;white-space:nowrap;
+ color:#ff8fa6;background:rgba(255,46,91,.09);border:1px solid rgba(255,46,91,.24)
+}
+.status-dot{
+ width:7px;height:7px;border-radius:50%;background:var(--red);
+ box-shadow:0 0 10px var(--red);animation:pulse 2s infinite
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+
+/* Luxury Account Chip */
+.chip{
+ display:flex;align-items:center;gap:10px;padding:5px 13px 5px 6px;border-radius:999px;
+ background:linear-gradient(135deg,rgba(255,46,91,.16),rgba(124,58,237,.16));
+ border:1px solid rgba(255,107,139,.38);
+ box-shadow:0 8px 24px rgba(255,46,91,.14), inset 0 1px 0 rgba(255,255,255,.12)
+}
+.chip.admin{
+ background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(120,75,12,.26));
+ border-color:rgba(245,196,81,.6);
+ box-shadow:0 8px 28px rgba(245,196,81,.2), inset 0 1px 0 rgba(255,240,181,.28)
+}
+.avatar{
+ width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;
+ font-weight:900;font-size:13px;color:#fff;
+ background:linear-gradient(135deg,#ff2e5b,#8b5cf6);
+ box-shadow:0 0 14px rgba(255,46,91,.38)
+}
+.chip.admin .avatar{
+ color:#1a1204;background:linear-gradient(135deg,#f5c451,#fff3c4);
+ box-shadow:0 0 16px rgba(245,196,81,.48)
+}
+.chip-info{display:flex;flex-direction:column;line-height:1.15}
+.chip-name{
+ font-size:13px;font-weight:900;letter-spacing:.35px;
+ background:linear-gradient(90deg,#fff,#ff99b0);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.chip.admin .chip-name{
+ background:linear-gradient(90deg,#fff5cc,#f5c451);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.chip-bal{font-size:10px;color:var(--green);font-weight:700;margin-top:2px}
+.tag{
+ font-size:9px;font-weight:900;letter-spacing:.8px;padding:3px 7px;border-radius:999px;
+ background:rgba(255,255,255,.1);color:#fff
+}
+.chip.admin .tag{background:rgba(245,196,81,.22);color:var(--gold2)}
+
+/* Hero Section */
+.hero{
+ padding:clamp(44px,7vw,84px) 0 clamp(30px,4vw,46px);
+ text-align:center;max-width:920px;margin:0 auto
+}
+.eyebrow-pill{
+ display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+ background:rgba(255,255,255,.04);border:1px solid var(--stroke-bright);
+ font-size:10px;letter-spacing:2.4px;font-weight:800;color:#d6d3e3;margin-bottom:20px
+}
+.eyebrow-pill span{color:var(--red2)}
+.hero h2{
+ margin:0 0 18px;font-size:clamp(34px,6.4vw,72px);font-weight:900;
+ line-height:1.04;letter-spacing:-2.4px
+}
+.hero h2 .grad{
+ background:linear-gradient(100deg,#ffffff 10%,#ff8da6 55%,#a78bfa 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{
+ margin:0 auto 28px;color:var(--muted);font-size:clamp(14px,2vw,17px);
+ line-height:1.7;max-width:640px
+}
+.hero-stats{
+ display:inline-flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,36px);flex-wrap:wrap;
+ padding:14px 26px;border-radius:999px;
+ background:rgba(255,255,255,.03);border:1px solid var(--stroke)
+}
+.hstat strong{display:block;font-size:15px;font-weight:900;color:#fff}
+.hstat small{font-size:10px;color:var(--muted);letter-spacing:1.2px}
+
+/* Bento Grid */
+.bento{
+ display:grid;
+ grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);
+ gap:20px;align-items:start
+}
+.card{
+ position:relative;overflow:hidden;
+ background:var(--surface);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid var(--stroke);border-radius:var(--radius);
+ padding:clamp(18px,2.4vw,26px);margin-bottom:20px;
+ box-shadow:0 24px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
+ transition:border-color .25s ease, transform .25s ease
+}
+.card:hover{border-color:rgba(255,255,255,.16)}
+.card::before{
+ content:"";position:absolute;top:0;left:0;right:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+ pointer-events:none
+}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-title{display:flex;flex-direction:column;gap:3px}
+.sec-kicker{font-size:10px;letter-spacing:2.2px;color:var(--red2);font-weight:800}
+.sec-head h3{margin:0;font-size:16px;font-weight:800;letter-spacing:.2px}
+.sec-badge{
+ font-size:10px;font-weight:800;color:#b8b6c7;padding:5px 10px;border-radius:999px;
+ background:rgba(255,255,255,.05);border:1px solid var(--stroke)
+}
+
+/* Form Controls */
+.row{display:flex;gap:10px}
+input,select{
+ width:100%;min-height:48px;background:rgba(8,8,13,.85);
+ border:1px solid var(--stroke-bright);border-radius:14px;
+ padding:12px 16px;color:#fff;outline:none;font-size:14px;transition:.2s
+}
+input:focus{border-color:var(--red2);box-shadow:0 0 0 4px rgba(255,46,91,.16)}
+.primary{
+ min-height:46px;border:0;border-radius:14px;padding:11px 20px;color:#fff;
+ font-weight:800;font-size:12px;letter-spacing:.4px;white-space:nowrap;
+ background:linear-gradient(120deg,#ff2e5b,#c026d3);
+ box-shadow:0 10px 28px rgba(255,46,91,.28), inset 0 1px 0 rgba(255,255,255,.28);
+ transition:transform .15s, filter .2s
+}
+.primary:hover{filter:brightness(1.08)}
+.primary:active{transform:scale(.97)}
+.secondary{
+ min-height:42px;border:1px solid var(--stroke-bright);background:rgba(255,255,255,.05);
+ color:#ecebf2;border-radius:12px;padding:9px 14px;font-size:12px;font-weight:700;white-space:nowrap;
+ transition:.2s
+}
+.secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}
+.gold{
+ min-height:42px;border:1px solid rgba(245,196,81,.55);
+ background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(146,95,12,.35));
+ color:var(--gold2);border-radius:12px;padding:9px 14px;font-size:12px;font-weight:900;white-space:nowrap;
+ box-shadow:0 8px 24px rgba(245,196,81,.16)
+}
+.gold:hover{filter:brightness(1.1)}
+.danger{
+ min-height:36px;border:1px solid rgba(255,92,118,.5);background:rgba(255,46,91,.16);
+ color:#ff9dad;border-radius:10px;padding:6px 11px;font-size:11px;font-weight:800
+}
+
+/* Top Trending Placeholder Cards */
+.trend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.trend-item{
+ padding:14px;border-radius:16px;background:rgba(255,255,255,.03);
+ border:1px solid var(--stroke);display:flex;flex-direction:column;gap:8px
+}
+.trend-item .rank{
+ width:fit-content;font-size:10px;font-weight:900;padding:3px 8px;border-radius:7px;
+ background:linear-gradient(120deg,#ff2e5b,#8b5cf6);color:#fff
+}
+.trend-item strong{font-size:13px;line-height:1.4}
+.trend-item small{font-size:11px;color:var(--muted)}
+
+.empty{
+ border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:28px 16px;
+ text-align:center;color:var(--muted);font-size:13px;line-height:1.7;
+ background:rgba(255,255,255,.015)
+}
+
+/* Episodes */
+.episodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.ep{
+ min-height:44px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);
+ color:#d0cedb;padding:10px 4px;border-radius:12px;font-size:12px;font-weight:700;transition:.18s
+}
+.ep:hover{border-color:rgba(255,107,139,.45);background:rgba(255,46,91,.1)}
+.ep.active{
+ background:linear-gradient(135deg,rgba(255,46,91,.35),rgba(124,58,237,.35));
+ border-color:var(--red2);color:#fff;box-shadow:0 0 18px rgba(255,46,91,.22)
+}
+
+/* Upload Zone */
+.upload-box{
+ border:1px dashed rgba(255,107,139,.38);border-radius:18px;padding:24px 16px;
+ background:linear-gradient(145deg,rgba(255,46,91,.06),rgba(124,58,237,.05));
+ text-align:center
+}
+.upload-icon{
+ width:50px;height:50px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;
+ font-size:22px;background:rgba(255,255,255,.06);border:1px solid var(--stroke-bright)
+}
+.progress{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:14px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff2e5b,#a78bfa,#22d3ee);transition:width .3s}
+
+/* Modals */
+.backdrop{
+ position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;
+ padding:16px;background:rgba(3,3,7,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+}
+.backdrop.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+ width:min(980px,100%);max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch;
+ background:linear-gradient(160deg,#141320,#0b0b12);
+ border:1px solid var(--stroke-bright);border-radius:26px;padding:clamp(18px,2.6vw,28px);
+ box-shadow:0 36px 90px rgba(0,0,0,.72)
+}
+.modal.narrow{width:min(450px,100%)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.mhead h3{margin:0;font-size:18px;font-weight:900}
+.xbtn{
+ width:38px;height:38px;border-radius:12px;border:1px solid var(--stroke-bright);
+ background:rgba(255,255,255,.06);color:#fff;font-size:15px
+}
+.tabs{
+ display:grid;grid-template-columns:1fr 1fr;gap:6px;
+ background:rgba(255,255,255,.04);padding:5px;border-radius:14px;margin-bottom:16px;
+ border:1px solid var(--stroke)
+}
+.tab{
+ min-height:40px;border:0;background:none;color:var(--muted);padding:8px;
+ border-radius:10px;font-weight:800;font-size:12px;transition:.2s
+}
+.tab.active{background:linear-gradient(120deg,rgba(255,46,91,.3),rgba(124,58,237,.3));color:#fff;border:1px solid rgba(255,107,139,.3)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11px;color:#c9c6d6;margin-bottom:6px;font-weight:700}
+.err{color:#ff7a96;font-size:11px;min-height:16px;margin-bottom:8px}
+.ok{color:var(--green);font-size:11px;min-height:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{
+ background:rgba(255,255,255,.035);border:1px solid var(--stroke);
+ border-radius:18px;padding:16px
+}
+.kpi small{color:var(--muted);font-size:10px;letter-spacing:1.2px;font-weight:800;display:block}
+.kpi strong{font-size:22px;color:var(--gold2);margin-top:6px;display:block;font-weight:900}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--stroke);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
+th{background:rgba(255,255,255,.04);color:#c9c6d6;font-size:11px;letter-spacing:.6px}
+
+.toast{
+ position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
+ transform:translate(-50%,16px);z-index:200;padding:12px 18px;border-radius:14px;
+ max-width:92vw;text-align:center;font-size:12px;font-weight:700;color:#fff;
+ background:rgba(20,19,32,.95);border:1px solid rgba(255,107,139,.45);
+ box-shadow:0 16px 40px rgba(0,0,0,.55);opacity:0;transition:.22s;pointer-events:none
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{
+ text-align:center;color:#68667a;font-size:11px;letter-spacing:2px;padding:42px 0 8px
+}
+
+@media(max-width:900px){
+ .bento,.kpis,.trend-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ header{top:8px;flex-direction:column;align-items:stretch;padding:12px}
+ .right-hdr{justify-content:space-between;width:100%}
+ #authBar{width:100%;justify-content:flex-start}
+ .status{display:none}
+ .row.stack-sm{flex-direction:column}
+ .row.stack-sm .primary{width:100%}
+ .episodes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero-stats{border-radius:20px;padding:14px 18px;width:100%}
+}
+@media(max-width:360px){
+ .episodes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<div class="wrap">
+ <header>
+  <div class="brand">
+   <div class="logo">🎬</div>
+   <div><h1>HONGGUO PRO</h1><small>TV CHIẾN TD</small></div>
+  </div>
+  <div class="right-hdr">
+   <div id="authBar">
+    <button class="primary" type="button" id="fallbackLoginBtn">Đăng nhập / Đăng ký</button>
+   </div>
+   <div class="status"><span class="status-dot"></span> BACKEND STANDBY</div>
+  </div>
+ </header>
+
+ <section class="hero">
+  <div class="eyebrow-pill">✦ <span>NEXT-GEN</span> VIETSUB STUDIO</div>
+  <h2>Phim Trung Quốc.<br><span class="grad">Đẳng cấp VietSub Studio.</span></h2>
+  <p>Không gian làm việc thế hệ mới tối ưu mượt mà cho cả PC và điện thoại. Tìm kiếm phim, quản lý tập hàng loạt, ví điện tử và bảng quản trị tập trung.</p>
+  <div class="hero-stats">
+   <div class="hstat"><strong>4K READY</strong><small>CHẤT LƯỢNG XỬ LÝ</small></div>
+   <div class="hstat"><strong>PC + MOBILE</strong><small>GIAO DIỆN ĐÁP ỨNG</small></div>
+   <div class="hstat"><strong>ROLE-BASED</strong><small>QUẢN TRỊ TẬP TRUNG</small></div>
+  </div>
+ </section>
+
+ <main class="bento">
+  <div>
+   <section class="card">
+    <div class="sec-head">
+     <div class="sec-title">
+      <span class="sec-kicker">01 / DISCOVERY</span>
+      <h3>Tìm kiếm &amp; Khám phá phim</h3>
+     </div>
+     <span class="sec-badge">HONGGUO ENGINE</span>
+    </div>
+    <form class="row stack-sm" id="searchForm">
+     <input id="searchInput" placeholder="Nhập tên phim, diễn viên hoặc từ khóa..." autocomplete="off">
+     <button class="primary" type="submit">⌕ TÌM PHIM</button>
+    </form>
+    <div id="results" style="margin-top:16px">
+     <div class="empty">Chưa cấu hình API backend tìm kiếm phim.<br>Kết quả thật sẽ tự động hiển thị tại đây khi kết nối máy chủ.</div>
+    </div>
+   </section>
+
+   <section class="card">
+    <div class="sec-head">
+     <div class="sec-title">
+      <span class="sec-kicker">TRENDING / READY</span>
+      <h3>Bảng xếp hạng phim nổi bật</h3>
+     </div>
+     <span class="sec-badge">LIVE SYNC</span>
+    </div>
+    <div class="trend-grid">
+     <div class="trend-item"><span class="rank">#1</span><strong>Chờ dữ liệu backend</strong><small>API /api/hongguo/top</small></div>
+     <div class="trend-item"><span class="rank">#2</span><strong>Cập nhật tự động</strong><small>Không dùng phim giả</small></div>
+     <div class="trend-item"><span class="rank">#3</span><strong>Hỗ trợ đa thiết bị</strong><small>PC · iOS · Android</small></div>
+    </div>
+   </section>
+  </div>
+
+  <div>
+   <section class="card">
+    <div class="sec-head">
+     <div class="sec-title">
+      <span class="sec-kicker">02 / EPISODE MANAGER</span>
+      <h3>Quản lý danh sách tập</h3>
+     </div>
+     <span class="sec-badge" id="epCount">Đã chọn 0 tập</span>
+    </div>
+    <div class="episodes" id="episodes"></div>
+    <div class="row" style="flex-wrap:wrap">
+     <button class="secondary" type="button" id="selectAll">Chọn tất cả</button>
+     <button class="secondary" type="button" id="clearAll">Bỏ chọn</button>
+    </div>
+   </section>
+
+   <section class="card">
+    <div class="sec-head">
+     <div class="sec-title">
+      <span class="sec-kicker">03 / AI VIETSUB</span>
+      <h3>Xử lý phụ đề video</h3>
+     </div>
+     <span class="sec-badge">WORKSPACE</span>
+    </div>
+    <div class="upload-box">
+     <div class="upload-icon">⇧</div>
+     <div style="font-size:13px;font-weight:700;margin-bottom:6px">Tải video lên từ thiết bị</div>
+     <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Hỗ trợ MP4, MOV, MKV trên cả máy tính và điện thoại</div>
+     <input type="file" id="videoInput" accept="video/*">
+     <div id="fileName" style="font-size:12px;color:var(--green);margin-top:10px;word-break:break-all">Chưa chọn video</div>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div id="procMsg" style="font-size:12px;color:var(--muted);margin-top:9px">Hệ thống sẵn sàng.</div>
+   </section>
+  </div>
+ </main>
+
+ <footer>HONGGUO PRO · TV CHIẾN TD · NEXT-GEN STUDIO</footer>
+</div>
+
+<!-- Auth Modal -->
+<div class="backdrop" id="authModal">
+ <div class="modal narrow">
+  <div class="mhead"><h3>Tài khoản</h3><button class="xbtn" type="button" data-close="authModal">✕</button></div>
+  <div class="tabs">
+   <button class="tab active" type="button" id="tabLogin">Đăng nhập</button>
+   <button class="tab" type="button" id="tabReg">Đăng ký</button>
+  </div>
+  <form id="loginForm">
+   <div class="field"><label>Tên đăng nhập</label><input id="loginUser" required autocomplete="username" placeholder="Nhập tên đăng nhập"></div>
+   <div class="field"><label>Mật khẩu</label><input id="loginPass" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu"></div>
+   <div class="err" id="loginErr"></div>
+   <button class="primary" style="width:100%" type="submit">Đăng nhập</button>
+  </form>
+  <form id="regForm" style="display:none">
+   <div class="field"><label>Tên đăng nhập mới (3-24 ký tự, chữ/số/_)</label><input id="regUser" required autocomplete="username" placeholder="Ví dụ: chien_td99"><div id="regUserMsg"></div></div>
+   <div class="field"><label>Mật khẩu (&gt;= 6 ký tự)</label><input id="regPass" type="password" required autocomplete="new-password" placeholder="Tạo mật khẩu"></div>
+   <div class="field"><label>Nhập lại mật khẩu</label><input id="regPass2" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu"></div>
+   <div class="err" id="regErr"></div>
+   <button class="primary" style="width:100%" type="submit">Đăng ký</button>
+  </form>
+ </div>
+</div>
+
+<!-- Deposit Modal -->
+<div class="backdrop" id="depModal">
+ <div class="modal narrow">
+  <div class="mhead"><h3>Nạp tiền vào ví</h3><button class="xbtn" type="button" data-close="depModal">✕</button></div>
+  <div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+   <button class="secondary amt" type="button" data-v="50000">50.000đ</button>
+   <button class="secondary amt" type="button" data-v="100000">100.000đ</button>
+   <button class="secondary amt" type="button" data-v="200000">200.000đ</button>
+   <button class="secondary amt" type="button" data-v="500000">500.000đ</button>
+  </div>
+  <form id="depForm">
+   <div class="field"><label>Số tiền (VNĐ)</label><input id="depAmt" type="number" min="10000" step="1000" value="100000" required></div>
+   <button class="primary" style="width:100%" type="submit">Xác nhận nạp tiền</button>
+  </form>
+ </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="backdrop" id="adminModal">
+ <div class="modal">
+  <div class="mhead"><h3>👑 Bảng điều khiển ADMIN</h3><button class="xbtn" type="button" data-close="adminModal">✕</button></div>
+  <div class="kpis">
+   <div class="kpi"><small>TỔNG TÀI KHOẢN</small><strong id="kUsers">0</strong></div>
+   <div class="kpi"><small>TỔNG TIỀN ĐÃ NẠP</small><strong id="kDep">0đ</strong></div>
+   <div class="kpi"><small>TỔNG SỐ DƯ VÍ</small><strong id="kBal">0đ</strong></div>
+  </div>
+  <div class="tabs" style="max-width:340px">
+   <button class="tab active" type="button" id="aTabUsers">Tài khoản</button>
+   <button class="tab" type="button" id="aTabLogs">Lịch sử nạp</button>
+  </div>
+  <div id="aUsersBox">
+   <input id="aSearch" placeholder="Tìm theo tên đăng nhập..." style="margin-bottom:12px">
+   <div class="twrap"><table><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Số dư</th><th>Tổng nạp</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="aUsersBody"></tbody></table></div>
+  </div>
+  <div id="aLogsBox" style="display:none">
+   <div class="twrap"><table><thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Loại</th><th>Số tiền</th><th>Ghi chú</th></tr></thead><tbody id="aLogsBody"></tbody></table></div>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+ var mem = {};
+ function readStore(k, def){
+  try {
+   var v = window.localStorage.getItem(k);
+   return v ? JSON.parse(v) : def;
+  } catch (e) {
+   return mem.hasOwnProperty(k) ? mem[k] : def;
+  }
+ }
+ function writeStore(k, v){
+  mem[k] = v;
+  try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+ }
+
+ function hashStr(str){
+  var h = 2166136261;
+  var s = "hg_salt_" + String(str || "");
+  for (var i = 0; i < s.length; i++){
+   h ^= s.charCodeAt(i);
+   h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+  }
+  return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+ }
+
+ var K_U = "hg_users_v5", K_L = "hg_logs_v5", K_S = "hg_sess_v5";
+ function $(id){ return document.getElementById(id); }
+ function norm(s){ return String(s || "").trim().toLowerCase(); }
+ function money(n){ return Number(n || 0).toLocaleString("vi-VN") + "đ"; }
+ function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+ }
+
+ var toastTimer = null;
+ function toast(msg){
+  var t = $("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+ }
+
+ function getUsers(){
+  var u = readStore(K_U, null);
+  if (!Array.isArray(u) || !u.length){
+   u = [{ username:"admin", role:"admin", passHash:"2cf665ff", balance:0, totalDeposited:0, locked:false }];
+   writeStore(K_U, u);
+  }
+  return u;
+ }
+ function setUsers(u){ writeStore(K_U, u); }
+ function getLogs(){
+  var l = readStore(K_L, []);
+  return Array.isArray(l) ? l : [];
+ }
+ function addLog(username, type, amount, note){
+  var logs = getLogs();
+  logs.unshift({ time: new Date().toLocaleString("vi-VN"), username:username, type:type, amount:amount, note:note });
+  writeStore(K_L, logs.slice(0, 200));
+ }
+ function currentUser(){
+  var s = norm(readStore(K_S, ""));
+  if (!s) return null;
+  var users = getUsers();
+  for (var i = 0; i < users.length; i++){
+   if (norm(users[i].username) === s) return users[i];
+  }
+  return null;
+ }
+
+ function openAuth(mode){
+  var isL = mode !== "reg";
+  $("tabLogin").classList.toggle("active", isL);
+  $("tabReg").classList.toggle("active", !isL);
+  $("loginForm").style.display = isL ? "" : "none";
+  $("regForm").style.display = isL ? "none" : "";
+  $("loginErr").textContent = "";
+  $("regErr").textContent = "";
+  $("authModal").classList.add("open");
+ }
+
+ function renderAuth(){
+  var bar = $("authBar");
+  var u = currentUser();
+  bar.innerHTML = "";
+  if (!u){
+   var b = document.createElement("button");
+   b.className = "primary"; b.type = "button"; b.textContent = "Đăng nhập / Đăng ký";
+   b.onclick = function(){ openAuth("login"); };
+   bar.appendChild(b);
+   return;
+  }
+  var chip = document.createElement("div");
+  chip.className = "chip" + (u.role === "admin" ? " admin" : "");
+  chip.innerHTML = '<div class="avatar">' + esc(u.username.charAt(0).toUpperCase()) + '</div>' +
+    '<div class="chip-info"><span class="chip-name">' + esc(u.username) + '</span><span class="chip-bal">' + money(u.balance) + '</span></div>' +
+    '<span class="tag">' + u.role.toUpperCase() + '</span>';
+
+  var dep = document.createElement("button");
+  dep.className = "secondary"; dep.type = "button"; dep.textContent = "+ Nạp";
+  dep.onclick = function(){ $("depModal").classList.add("open"); };
+
+  var out = document.createElement("button");
+  out.className = "secondary"; out.type = "button"; out.textContent = "Thoát";
+  out.onclick = function(){ writeStore(K_S, ""); renderAuth(); toast("Đã đăng xuất"); };
+
+  bar.appendChild(chip);
+  bar.appendChild(dep);
+  if (u.role === "admin"){
+   var adm = document.createElement("button");
+   adm.className = "gold"; adm.type = "button"; adm.textContent = "👑 ADMIN";
+   adm.onclick = function(){ renderAdmin(); $("adminModal").classList.add("open"); };
+   bar.appendChild(adm);
+  }
+  bar.appendChild(out);
+ }
+
+ var fbBtn = $("fallbackLoginBtn");
+ if (fbBtn) fbBtn.onclick = function(){ openAuth("login"); };
+ $("tabLogin").onclick = function(){ openAuth("login"); };
+ $("tabReg").onclick = function(){ openAuth("reg"); };
+
+ function checkUsername(v){
+  var s = String(v || "").trim();
+  if (!/^[a-zA-Z0-9_]{3,24}$/.test(s)) return "3-24 ký tự (chữ, số, _).";
+  var users = getUsers();
+  for (var i = 0; i < users.length; i++){
+   if (norm(users[i].username) === norm(s)) return "Tên đăng nhập đã tồn tại.";
+  }
+  return "";
+ }
+ $("regUser").oninput = function(){
+  var v = $("regUser").value.trim();
+  var el = $("regUserMsg");
+  if (!v){ el.textContent = ""; return; }
+  var err = checkUsername(v);
+  el.className = err ? "err" : "ok";
+  el.textContent = err || "Tên đăng nhập hợp lệ.";
+ };
+
+ $("regForm").onsubmit = function(e){
+  e.preventDefault();
+  var username = $("regUser").value.trim();
+  var p1 = $("regPass").value, p2 = $("regPass2").value;
+  var err = checkUsername(username);
+  if (err){ $("regErr").textContent = err; return; }
+  if (p1.length < 6){ $("regErr").textContent = "Mật khẩu >= 6 ký tự."; return; }
+  if (p1 !== p2){ $("regErr").textContent = "Mật khẩu không khớp."; return; }
+  var users = getUsers();
+  users.push({ username:username, role:"user", passHash:hashStr(p1), balance:0, totalDeposited:0, locked:false });
+  setUsers(users);
+  writeStore(K_S, norm(username));
+  $("authModal").classList.remove("open");
+  $("regForm").reset();
+  $("regUserMsg").textContent = "";
+  renderAuth();
+  toast("Đăng ký thành công!");
+ };
+
+ $("loginForm").onsubmit = function(e){
+  e.preventDefault();
+  var target = norm($("loginUser").value);
+  var h = hashStr($("loginPass").value);
+  var users = getUsers();
+  var u = null;
+  for (var i = 0; i < users.length; i++){
+   if (norm(users[i].username) === target){ u = users[i]; break; }
+  }
+  if (!u || u.passHash !== h){ $("loginErr").textContent = "Sai tài khoản hoặc mật khẩu."; return; }
+  if (u.locked){ $("loginErr").textContent = "Tài khoản bị khóa."; return; }
+  writeStore(K_S, norm(u.username));
+  $("authModal").classList.remove("open");
+  $("loginForm").reset();
+  renderAuth();
+  toast("Xin chào " + u.username);
+ };
+
+ var amtBtns = document.querySelectorAll(".amt");
+ for (var a = 0; a < amtBtns.length; a++){
+  amtBtns[a].onclick = function(){ $("depAmt").value = this.getAttribute("data-v"); };
+ }
+ $("depForm").onsubmit = function(e){
+  e.preventDefault();
+  var cur = currentUser(); if (!cur) return;
+  var amt = Number($("depAmt").value || 0);
+  if (amt < 10000) return;
+  var users = getUsers();
+  for (var i = 0; i < users.length; i++){
+   if (norm(users[i].username) === norm(cur.username)){
+    users[i].balance = (users[i].balance || 0) + amt;
+    users[i].totalDeposited = (users[i].totalDeposited || 0) + amt;
+    setUsers(users);
+    addLog(users[i].username, "NẠP TIỀN", amt, "Nạp ví");
+    break;
+   }
+  }
+  $("depModal").classList.remove("open");
+  renderAuth();
+  toast("Đã nạp " + money(amt));
+ };
+
+ $("aTabUsers").onclick = function(){
+  $("aTabUsers").classList.add("active"); $("aTabLogs").classList.remove("active");
+  $("aUsersBox").style.display = ""; $("aLogsBox").style.display = "none";
+ };
+ $("aTabLogs").onclick = function(){
+  $("aTabLogs").classList.add("active"); $("aTabUsers").classList.remove("active");
+  $("aLogsBox").style.display = ""; $("aUsersBox").style.display = "none";
+  renderLogs();
+ };
+ $("aSearch").oninput = renderAdminUsers;
+
+ function renderAdmin(){
+  var users = getUsers();
+  var sumDep = 0, sumBal = 0;
+  for (var i = 0; i < users.length; i++){
+   sumDep += Number(users[i].totalDeposited || 0);
+   sumBal += Number(users[i].balance || 0);
+  }
+  $("kUsers").textContent = users.length;
+  $("kDep").textContent = money(sumDep);
+  $("kBal").textContent = money(sumBal);
+  renderAdminUsers();
+  renderLogs();
+ }
+
+ function adj(username, d){
+  var list = getUsers();
+  for (var i = 0; i < list.length; i++){
+   if (norm(list[i].username) === norm(username)){
+    list[i].balance = Math.max(0, (list[i].balance || 0) + d);
+    if (d > 0) list[i].totalDeposited = (list[i].totalDeposited || 0) + d;
+    setUsers(list);
+    addLog(list[i].username, d > 0 ? "ADMIN +" : "ADMIN -", Math.abs(d), "Admin");
+    break;
+   }
+  }
+  renderAuth(); renderAdmin();
+  toast("Đã cập nhật " + username);
+ }
+
+ function renderAdminUsers(){
+  var q = norm($("aSearch").value);
+  var body = $("aUsersBody");
+  body.innerHTML = "";
+  getUsers().forEach(function(u){
+   if (q && norm(u.username).indexOf(q) === -1) return;
+   var tr = document.createElement("tr");
+   tr.innerHTML = '<td><b>' + esc(u.username) + '</b></td><td>' + esc(u.role) + '</td><td>' + money(u.balance) + '</td>' +
+     '<td>' + money(u.totalDeposited) + '</td><td>' + (u.locked ? "Khóa" : "OK") + '</td><td style="display:flex;gap:6px"></td>';
+   var td = tr.lastElementChild;
+   var add = document.createElement("button"); add.className="gold"; add.type="button"; add.textContent="+50k";
+   add.onclick = function(){ adj(u.username, 50000); };
+   var sub = document.createElement("button"); sub.className="secondary"; sub.type="button"; sub.textContent="-50k";
+   sub.onclick = function(){ adj(u.username, -50000); };
+   td.appendChild(add); td.appendChild(sub);
+   if (u.role !== "admin"){
+    var lk = document.createElement("button"); lk.className="secondary"; lk.type="button"; lk.textContent=u.locked?"Mở":"Khóa";
+    lk.onclick = function(){
+     var list = getUsers();
+     for (var j = 0; j < list.length; j++){
+      if (norm(list[j].username) === norm(u.username)){ list[j].locked = !list[j].locked; break; }
+     }
+     setUsers(list); renderAdmin();
+    };
+    var dl = document.createElement("button"); dl.className="danger"; dl.type="button"; dl.textContent="Xóa";
+    dl.onclick = function(){
+     setUsers(getUsers().filter(function(i){ return norm(i.username) !== norm(u.username) || i.role === "admin"; }));
+     renderAdmin();
+    };
+    td.appendChild(lk); td.appendChild(dl);
+   }
+   body.appendChild(tr);
+  });
+ }
+
+ function renderLogs(){
+  var logs = getLogs();
+  var b = $("aLogsBody");
+  b.innerHTML = logs.length ? "" : '<tr><td colspan="5">Chưa có giao dịch.</td></tr>';
+  logs.forEach(function(l){
+   var tr = document.createElement("tr");
+   tr.innerHTML = '<td>' + esc(l.time) + '</td><td>' + esc(l.username) + '</td><td>' + esc(l.type) + '</td><td>' + money(l.amount) + '</td><td>' + esc(l.note) + '</td>';
+   b.appendChild(tr);
+  });
+ }
+
+ var closes = document.querySelectorAll("[data-close]");
+ for (var c = 0; c < closes.length; c++){
+  closes[c].onclick = function(){ $(this.getAttribute("data-close")).classList.remove("open"); };
+ }
+ var backs = document.querySelectorAll(".backdrop");
+ for (var m = 0; m < backs.length; m++){
+  backs[m].onclick = function(e){ if (e.target === this) this.classList.remove("open"); };
+ }
+
+ var epBox = $("episodes"), sel = {};
+ function updateEpCount(){
+  var cnt = Object.keys(sel).length;
+  $("epCount").textContent = "Đã chọn " + cnt + " tập";
+ }
+ for (var i = 1; i <= 12; i++){
+  (function(num){
+   var b = document.createElement("button");
+   b.type = "button"; b.className = "ep"; b.textContent = "Tập " + num;
+   b.onclick = function(){
+    if (sel[num]){ delete sel[num]; b.classList.remove("active"); }
+    else { sel[num] = true; b.classList.add("active"); }
+    updateEpCount();
+   };
+   epBox.appendChild(b);
+  })(i);
+ }
+ $("selectAll").onclick = function(){
+  var btns = epBox.querySelectorAll(".ep");
+  for (var i = 0; i < btns.length; i++){ sel[i+1] = true; btns[i].classList.add("active"); }
+  updateEpCount();
+ };
+ $("clearAll").onclick = function(){
+  sel = {};
+  var btns = epBox.querySelectorAll(".ep");
+  for (var i = 0; i < btns.length; i++){ btns[i].classList.remove("active"); }
+  updateEpCount();
+ };
+ $("videoInput").onchange = function(){
+  var f = $("videoInput").files[0];
+  $("fileName").textContent = f ? f.name : "Chưa chọn video";
+ };
+ $("searchForm").onsubmit = function(e){
+  e.preventDefault();
+  $("results").innerHTML = '<div class="empty">Chưa cấu hình API backend.</div>';
+ };
+
+ renderAuth();
+})();
+</script>
+</body>
+</html>
