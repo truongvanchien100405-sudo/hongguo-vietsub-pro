@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<title>HONGGUO PRO | TV CHIẾN TD</title>
+<style>
+:root{--bg:#09090d;--panel:#121218;--red:#ef3658;--red2:#ff647d;--text:#f7f5f7;--muted:#92919d;--line:#292832;--green:#43d9a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#5c10252b,transparent 40%),radial-gradient(ellipse at 90% 55%,#8d17351c,transparent 38%);animation:ambient 12s ease-in-out infinite alternate}
+@keyframes ambient{to{transform:translate(3%,2%) scale(1.08)}}
+button,input{font:inherit}button{cursor:pointer}
+.wrap{width:min(1100px,100%);margin:auto;padding:20px 18px 55px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#481321,#1c1018);border:1px solid #713044;box-shadow:0 0 25px #e9365820}
+.brand h1{font-size:17px;letter-spacing:1.5px;margin:0}
+.brand small{display:block;color:var(--red2);font-size:10px;letter-spacing:2px;margin-top:5px;font-weight:800}
+.status{border:1px solid #49303a;border-radius:30px;padding:7px 11px;color:#ff8194;font-size:10px;letter-spacing:1px;font-weight:800}
+.hero{padding:45px 0 25px;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--red2);font-weight:800}
+.hero h2{font-size:clamp(30px,7vw,51px);line-height:1.12;margin:13px 0 12px;letter-spacing:-1.8px}
+.hero h2 span{background:linear-gradient(90deg,#fff,#ff7188);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px;line-height:1.7;max-width:550px}
+.panel{background:linear-gradient(145deg,#17151d,#101015);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 18px 50px #0005}
+.search-panel{margin-top:12px}
+.section-label{font-size:10px;color:#b7aab0;letter-spacing:2px;font-weight:800}
+.search-row{display:flex;gap:10px;margin-top:14px}
+.search-row input{min-width:0;flex:1;background:#0c0c12;border:1px solid #34313b;border-radius:12px;padding:15px;color:white;outline:none;transition:.25s}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px #ef36581c}
+.primary{border:0;border-radius:12px;padding:0 19px;color:white;font-weight:800;background:linear-gradient(120deg,#c71f42,#fa4d6d);box-shadow:0 7px 24px #ed31552e;transition:.2s}
+.primary:active{transform:scale(.97)}.primary:disabled{opacity:.5;cursor:wait}
+.hint{font-size:11px;color:#777580;line-height:1.6;margin:12px 0 0}
+.section{margin-top:27px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.section-head h3{font-size:14px;letter-spacing:1px;margin:0}
+.section-head small{font-size:10px;color:var(--muted)}
+.results{display:grid;gap:12px}
+.empty{border:1px dashed #393540;border-radius:16px;padding:25px 15px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.empty .big{font-size:27px;margin-bottom:8px}
+.movie{display:flex;gap:15px;padding:14px;background:#15141b;border:1px solid var(--line);border-radius:16px;animation:rise .35s ease both}
+.poster{width:88px;min-width:88px;height:120px;border-radius:10px;object-fit:cover;background:#25212a}
+.movie-info{min-width:0;flex:1}.movie-info h4{font-size:15px;margin:3px 0 9px}
+.movie-info p{font-size:11px;color:var(--muted);line-height:1.6;margin:4px 0}
+.secondary{border:1px solid #45404b;background:#211e27;color:#eee;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:700}
+.episodes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ep{background:#1b1921;border:1px solid #34303b;color:#c7c3ce;padding:12px 3px;border-radius:9px;font-size:12px;transition:.2s}
+.ep.active{background:#511b2b;border-color:#ef4665;color:#fff;box-shadow:0 0 15px #ef36581c}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.upload{border:1px dashed #51404a;border-radius:15px;padding:19px;background:#100f15;text-align:center}
+.upload input{width:100%;margin-top:14px;color:var(--muted);font-size:12px}
+.file-name{font-size:11px;color:var(--green);margin-top:10px;word-break:break-all}
+.progress{height:6px;background:#292630;border-radius:10px;overflow:hidden;margin-top:15px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#c71f42,#ff7289);transition:width .3s}
+.message{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}
+.notice{border-left:3px solid var(--red);background:#25131a;border-radius:8px;padding:12px;font-size:11px;color:#c7aeb5;line-height:1.7}
+footer{text-align:center;color:#66636e;font-size:10px;letter-spacing:1.5px;padding:35px 0 5px}
+@media(max-width:520px){.wrap{padding:13px 13px 40px}.hero{padding-top:35px}.search-row{flex-direction:column}.primary{padding:14px}.episodes{grid-template-columns:repeat(4,1fr)}.panel{padding:15px}}
+
+/* HONGGUO PRO responsive refinement */
+:root{
+ --surface:#111118;--surface-2:#17151e;--stroke:rgba(255,255,255,.085);
+ --muted-2:#aaa6b2;--glow:rgba(239,54,88,.16)
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(184,28,64,.13),transparent 34rem),
+  radial-gradient(ellipse at 100% 45%,rgba(91,34,73,.10),transparent 32rem),
+  #09090d;
+}
+.wrap{width:min(1280px,100%);padding:24px clamp(16px,3vw,38px) 64px}
+header{
+ position:relative;z-index:2;padding:13px 0 22px;
+ border-bottom:1px solid var(--stroke)
+}
+.logo{width:50px;height:50px;border-radius:16px;font-size:24px}
+.brand h1{font-size:18px;letter-spacing:1.8px}
+.brand small{font-size:10px;letter-spacing:2.4px}
+.status{
+ display:flex;align-items:center;gap:8px;padding:9px 13px;
+ background:rgba(239,54,88,.075);border-color:rgba(239,100,125,.22);
+ white-space:nowrap;font-size:9px
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#ff647d;box-shadow:0 0 12px #ff647d}
+.hero{padding:clamp(38px,6vw,76px) 0 34px;max-width:850px}
+.eyebrow{font-size:10px;letter-spacing:3.2px}
+.hero h2{font-size:clamp(34px,5.4vw,66px);letter-spacing:-2.4px;line-height:1.07;margin:16px 0}
+.hero p{font-size:15px;max-width:620px;color:#aaa6b2}
+.workspace-grid{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
+ gap:22px;align-items:start
+}
+.workspace-main,.workspace-side{min-width:0}
+.workspace-side>.section:first-child{margin-top:0}
+.panel{
+ border:1px solid var(--stroke);border-radius:22px;padding:clamp(18px,2vw,25px);
+ background:linear-gradient(145deg,rgba(25,23,32,.96),rgba(15,15,21,.98));
+ box-shadow:0 22px 65px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.025)
+}
+.search-panel{margin-top:0}
+.section{margin-top:22px}
+.section-head{gap:12px;flex-wrap:wrap}
+.section-head h3{font-size:12px;letter-spacing:1.25px}
+.section-head small{font-size:10px}
+.search-row{gap:10px}
+.search-row input{
+ min-height:52px;border-radius:13px;background:#0b0b11;
+ border:1px solid rgba(255,255,255,.11);font-size:14px;padding:14px 16px
+}
+.primary{
+ min-height:48px;border-radius:13px;padding:0 19px;
+ letter-spacing:.35px;font-size:11px
+}
+.secondary{
+ min-height:42px;border-radius:11px;padding:10px 13px;
+ border-color:rgba(255,255,255,.12);background:#201d27
+}
+.movie{
+ border-color:var(--stroke);background:rgba(255,255,255,.025);
+ border-radius:17px;padding:15px
+}
+.poster{width:96px;min-width:96px;height:132px}
+.movie-info h4{font-size:15px;line-height:1.4}
+.movie-info p{font-size:11px}
+.episodes{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ep{min-height:43px;border-radius:10px}
+.ep:hover,.secondary:hover{border-color:rgba(255,100,125,.55);background:#2a202b}
+.upload{
+ border-radius:16px;border-color:rgba(255,100,125,.28);
+ background:linear-gradient(145deg,rgba(239,54,88,.055),rgba(12,12,18,.85));
+ padding:24px 18px
+}
+.upload input{max-width:100%;padding:8px 0}
+.progress{height:7px}
+.notice{margin-top:24px;padding:15px 17px;background:rgba(239,54,88,.07);border:1px solid rgba(239,54,88,.17);border-left:3px solid var(--red)}
+footer{padding-top:35px;letter-spacing:1.8px}
+button:focus-visible,input:focus-visible,a:focus-visible{
+ outline:2px solid #ff7188;outline-offset:3px
+}
+@media(min-width:1400px){.wrap{width:min(1360px,100%)}}
+@media(max-width:820px){
+ .workspace-grid{grid-template-columns:1fr;gap:18px}
+ .workspace-side>.section:first-child{margin-top:0}
+ .hero{padding-top:44px}
+}
+@media(max-width:560px){
+ .wrap{padding:12px 13px 38px}
+ header{padding:8px 0 16px;gap:10px}
+ .brand{gap:9px;min-width:0}
+ .logo{width:42px;height:42px;border-radius:13px;font-size:20px}
+ .brand h1{font-size:14px;letter-spacing:1.2px}
+ .brand small{font-size:8px;letter-spacing:1.7px}
+ .status{font-size:8px;padding:7px 9px;letter-spacing:.45px;gap:6px}
+ .status-dot{width:6px;height:6px}
+ .hero{padding:36px 0 25px}
+ .hero h2{font-size:clamp(32px,9vw,43px);letter-spacing:-1.5px}
+ .hero p{font-size:13px;line-height:1.7}
+ .panel{padding:16px;border-radius:18px}
+ .search-row{flex-direction:column}
+ .search-row input{width:100%;min-height:49px}
+ .primary{width:100%;min-height:47px}
+ .section{margin-top:17px}
+ .section-head{align-items:flex-start}
+ .section-head h3{font-size:11px}
+ .movie{gap:12px;padding:11px}
+ .poster{width:78px;min-width:78px;height:108px}
+ .movie-info h4{font-size:13px;margin-top:1px}
+ .movie-info p{font-size:10px}
+ .movie-info .secondary{font-size:10px;padding:9px 10px;min-height:38px}
+ .episodes{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .ep{min-height:42px;padding:10px 2px;font-size:11px}
+ .actions{gap:8px}
+ .actions .secondary{flex:1}
+ .upload{padding:19px 13px}
+ .upload input{font-size:11px}
+ .notice{font-size:10px}
+ footer{font-size:9px;line-height:1.7}
+}
+@media(max-width:360px){
+ .status{max-width:122px;white-space:normal;line-height:1.35}
+ .episodes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .movie{gap:9px}
+ .poster{width:68px;min-width:68px;height:96px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+.top-panel{margin-top:0;margin-bottom:20px}
+.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.top-card{position:relative;min-width:0;overflow:hidden;border:1px solid var(--stroke);border-radius:15px;background:linear-gradient(145deg,#211922,#121117);padding:12px;display:flex;gap:11px;align-items:center}
+.top-rank{position:absolute;top:8px;left:8px;background:#e83d5c;color:#fff;border-radius:7px;padding:4px 7px;font-size:10px;font-weight:900;z-index:1}
+.top-poster{width:65px;height:88px;flex:0 0 65px;border-radius:9px;object-fit:cover;background:#28232d}
+.top-info{min-width:0;padding-top:8px}
+.top-info strong{display:block;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.top-info small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:5px}
+.top-info button{margin-top:8px;padding:8px 10px;font-size:10px}
+#episodeDownloadArea{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#episodeDownloadArea a{color:#fff;text-decoration:none}
+#downloadSelected{margin-left:auto}
+@media(max-width:900px){.top-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .top-grid{grid-template-columns:1fr}
+ .top-card{padding:10px}
+ .top-poster{width:58px;height:78px;flex-basis:58px}
+ #downloadSelected{width:100%;margin-left:0}
+ .actions .secondary{flex:1}
+}
+
+
+/* PREMIUM CINEMATIC REDESIGN */
+:root{--bg:#08090d;--panel:#11131a;--red:#e94362;--red2:#ff7890;--text:#f8f7fa;--muted:#9b9eaa;--line:rgba(255,255,255,.09);--gold:#d9b879}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:#08090d;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em}
+body:before{inset:0;background:radial-gradient(ellipse at 15% 0%,rgba(233,67,98,.17),transparent 34%),radial-gradient(ellipse at 95% 35%,rgba(94,71,128,.13),transparent 32%);animation:none}
+.wrap{width:min(1320px,100%);padding:22px clamp(15px,4vw,52px) 60px}
+header{padding:10px 0 19px;border-bottom:1px solid var(--line)}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f05270,#7b1f3b);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 30px rgba(233,67,98,.25)}
+.brand h1{font-size:17px;letter-spacing:2.4px;font-weight:900}.brand small{color:#e9b5c0;letter-spacing:3px;font-size:9px}
+.status{border:1px solid rgba(255,120,144,.22);background:rgba(233,67,98,.08);color:#ff9bad;border-radius:999px;padding:9px 13px;font-size:9px}
+.status-dot{background:#ff7890;box-shadow:0 0 12px #ff7890}
+.quick-nav{display:flex;gap:8px;flex-wrap:wrap;padding:15px 0 0}
+.quick-nav a{color:#b9bac4;text-decoration:none;font-size:11px;font-weight:700;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);transition:.2s}
+.quick-nav a:hover{color:white;border-color:rgba(255,120,144,.5);background:rgba(233,67,98,.1)}
+.hero{max-width:980px;padding:clamp(43px,7vw,88px) 0 39px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#f08ca0;font-size:9px;letter-spacing:3px}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--red2)}
+.hero h2{font-size:clamp(36px,6vw,72px);letter-spacing:-2.8px;line-height:1.04;margin:18px 0}
+.hero h2 span{background:linear-gradient(95deg,#fff 5%,#ff9aad 55%,#d9b879 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:650px;font-size:14px;color:#a8a9b4;line-height:1.85}
+.workspace-grid{grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:20px}
+.panel{background:linear-gradient(145deg,rgba(22,24,33,.96),rgba(13,14,20,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(17px,2.2vw,25px);box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)}
+.top-panel{background:linear-gradient(120deg,rgba(37,24,34,.96),rgba(16,17,24,.98));border-color:rgba(233,67,98,.2)}
+.section-head{align-items:center;gap:12px}.section-head h3{font-size:12px;letter-spacing:1.2px;font-weight:850}.section-head small{color:#9699a6;font-size:10px}
+.section-label{color:#d6a2ad;font-size:9px;letter-spacing:2.3px}
+.search-panel{position:relative;overflow:hidden}.search-panel:after{content:"⌕";position:absolute;right:22px;top:15px;font-size:48px;line-height:1;color:rgba(255,255,255,.035);pointer-events:none}
+.search-row{margin-top:17px;gap:9px}.search-row input{min-height:54px;border-radius:13px;background:#090b11;border:1px solid rgba(255,255,255,.12);padding:14px 17px;color:#fff;font-size:14px}
+.search-row input::placeholder{color:#696d7a}.search-row input:focus{border-color:#e85a76;box-shadow:0 0 0 3px rgba(233,67,98,.12)}
+.primary{min-height:48px;border-radius:12px;background:linear-gradient(110deg,#b92b4c,#ef5572);box-shadow:0 8px 22px rgba(233,67,98,.2);font-size:10px;letter-spacing:.7px;font-weight:900;padding:0 19px}
+.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}.primary:disabled{transform:none}
+.secondary{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#e9e8ed;border-radius:11px;padding:11px 13px;font-size:10px;font-weight:800;letter-spacing:.2px;transition:.2s}
+.secondary:hover{border-color:rgba(255,120,144,.5);background:rgba(233,67,98,.1)}
+.hint,.message{color:#858995;font-size:11px;line-height:1.75}
+.results{gap:10px}.movie{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:17px;padding:13px;transition:.22s}.movie:hover{border-color:rgba(233,67,98,.32);transform:translateY(-2px)}
+.poster{width:91px;min-width:91px;height:126px;border-radius:11px;background:#20232d}.movie-info h4{font-size:14px;line-height:1.45}.movie-info p{color:#9296a3}
+.top-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.top-card{background:linear-gradient(145deg,#25202a,#14151c);border:1px solid rgba(255,255,255,.08);border-radius:15px;padding:11px;transition:.2s}.top-card:hover{border-color:rgba(233,67,98,.35);transform:translateY(-2px)}
+.top-rank{background:linear-gradient(135deg,#e94b68,#a92345);box-shadow:0 4px 12px rgba(233,67,98,.22)}.top-poster{border-radius:9px}.top-info strong{font-size:11px;line-height:1.5}.top-info small{color:#9699a6;font-size:9px}.top-info button{font-size:9px}
+.episodes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ep{min-height:43px;border-radius:10px;background:#171922;border:1px solid rgba(255,255,255,.09);color:#bfc1ca;font-size:11px;font-weight:700}.ep.active{background:linear-gradient(135deg,#79263d,#421b2c);border-color:#ef607b;color:white;box-shadow:0 0 0 1px rgba(239,96,123,.12)}
+.subhead{font-size:13px;color:#e4e1e8;line-height:1.6;margin:5px 0 15px}
+.actions{gap:8px}.actions .primary{min-height:42px}
+.upload{border:1px dashed rgba(255,120,144,.32);border-radius:17px;padding:23px 16px;background:linear-gradient(145deg,rgba(233,67,98,.07),rgba(255,255,255,.015))}.upload input{font-size:11px;color:#aaa}.file-name{color:#7de0b5;font-size:10px}
+.progress{height:7px;border-radius:99px;background:#292b35}.bar{border-radius:99px;background:linear-gradient(90deg,#bb2c4e,#ff8ca0)}
+.notice{border:1px solid rgba(217,184,121,.18);border-left:3px solid var(--gold);border-radius:13px;background:rgba(217,184,121,.045);color:#b9b2a6;padding:15px 17px;font-size:10px;line-height:1.8}.notice strong{color:#e4c995;letter-spacing:1.2px}
+.empty{border:1px dashed rgba(255,255,255,.13);background:rgba(255,255,255,.018);border-radius:15px;color:#9699a6;font-size:12px;padding:24px 15px}.empty .big{color:#e87991}
+footer{color:#656975;font-size:9px;letter-spacing:2px;padding-top:36px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8ca0;outline-offset:3px}
+@media(max-width:900px){.workspace-grid{grid-template-columns:1fr}.workspace-side{display:grid;grid-template-columns:1fr 1fr;gap:15px}.workspace-side>.section{margin-top:0}.top-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{padding:12px 13px 38px}.brand h1{font-size:14px}.brand small{font-size:8px;letter-spacing:2px}.logo{width:42px;height:42px}.status{font-size:8px;padding:7px 9px;max-width:145px;white-space:normal;line-height:1.4}.quick-nav{gap:6px;padding-top:12px}.quick-nav a{font-size:10px;padding:8px 10px}.hero{padding:39px 0 27px}.hero h2{font-size:clamp(34px,9vw,47px);letter-spacing:-1.7px}.hero p{font-size:12px}.workspace-grid{gap:15px}.workspace-side{display:flex;flex-direction:column;gap:15px}.panel{padding:16px;border-radius:18px}.top-grid{grid-template-columns:1fr}.top-card{min-height:95px}.top-poster{width:60px;height:80px;flex-basis:60px}.search-row{flex-direction:column}.search-row .primary{width:100%}.movie{gap:11px;padding:10px}.poster{width:75px;min-width:75px;height:104px}.movie-info h4{font-size:12px}.movie-info p{font-size:10px}.episodes{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.ep{min-height:41px;font-size:10px}.actions .secondary{flex:1}.actions #downloadSelected{width:100%;margin-left:0}.upload{padding:19px 12px}.notice{font-size:10px}}
+@media(max-width:360px){.status{max-width:112px}.episodes{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Local account UI */
+.account-actions{display:flex;align-items:center;gap:8px}
+.account-btn{border:1px solid rgba(255,115,142,.34);background:rgba(239,54,88,.10);color:#ffe8ed;border-radius:11px;padding:10px 13px;font-size:11px;font-weight:800}
+.account-btn.secondary-account{background:#17151e;border-color:var(--stroke);color:#d8d3dc}
+.account-name{font-size:11px;color:#d7d0d8;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-backdrop{position:fixed;inset:0;z-index:50;background:rgba(3,3,7,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+.auth-backdrop.open{display:flex}
+.auth-card{width:min(430px,100%);position:relative;background:linear-gradient(145deg,#1b1720,#101016);border:1px solid rgba(255,255,255,.12);border-radius:23px;padding:25px;box-shadow:0 28px 90px #000b;animation:rise .25s ease both}
+.auth-close{position:absolute;right:15px;top:13px;background:transparent;border:0;color:#aaa;font-size:24px}
+.auth-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#a91e40,#421626);font-size:23px;margin-bottom:16px}
+.auth-card h2{font-size:22px;margin:0 0 7px}.auth-card>p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#0b0b10;border:1px solid var(--stroke);padding:4px;border-radius:12px;margin-bottom:17px}
+.auth-tab{border:0;border-radius:9px;background:transparent;color:#999;padding:10px;font-size:12px;font-weight:800}
+.auth-tab.active{background:#4b1929;color:#fff}
+.auth-field{display:block;margin:12px 0}.auth-field span{display:block;font-size:11px;color:#c9c1ca;margin-bottom:7px}
+.auth-field input{width:100%;padding:13px 14px;border:1px solid #38333e;background:#0b0b11;color:#fff;border-radius:11px;outline:none}
+.auth-submit{width:100%;padding:14px;margin-top:7px}
+.auth-feedback{min-height:19px;color:#ff9aad;font-size:11px;line-height:1.5;margin-top:10px}
+.auth-foot{font-size:10px;color:#77717d;line-height:1.6;margin-top:13px}
+@media(max-width:620px){.account-actions{gap:6px}.account-btn{padding:9px 10px;font-size:10px}.account-name{max-width:78px}.auth-card{padding:21px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">🎬</div><div><h1>HONGGUO PRO</h1><small>TV CHIẾN TD</small></div></div>
+ <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+  <div class="account-actions" id="signedOutActions">
+   <button class="account-btn secondary-account" type="button" id="openLogin">ĐĂNG NHẬP</button>
+   <button class="account-btn" type="button" id="openRegister">ĐĂNG KÝ</button>
+  </div>
+  <div class="account-actions" id="signedInActions" hidden>
+   <span class="account-name" id="accountName"></span>
+   <button class="account-btn secondary-account" type="button" id="logoutBtn">ĐĂNG XUẤT</button>
+  </div>
+  <div class="status"><span class="status-dot"></span> BACKEND CHƯA KẾT NỐI</div>
+ </div>
+</header>
+<nav class="quick-nav" aria-label="Điều hướng nhanh">
+ <a href="#discover">Khám phá</a><a href="#search">Tìm phim</a><a href="#episodes">Quản lý tập</a><a href="#vietsub">VietSub</a>
+</nav>
+<section class="hero">
+ <div class="eyebrow">INTELLIGENT VIETSUB WORKSPACE</div>
+ <h2>Không gian phim Trung.<br><span>Tìm kiếm · Chọn tập · VietSub.</span></h2>
+ <p>Một giao diện tập trung cho việc khám phá phim, chọn tập cần tải và chuẩn bị xử lý phụ đề VietSub.</p>
+</section>
+<main class="workspace-grid" id="search">
+<div class="workspace-main">
+
+<section class="section panel top-panel" id="discover">
+ <div class="section-head"><div><div class="section-label">DISCOVER / TRENDING</div><h3 style="margin-top:7px">TOP PHIM ĐƯỢC QUAN TÂM</h3></div><small id="topStatus">Chờ kết nối nguồn dữ liệu</small></div>
+ <div class="top-grid" id="topMovies"><div class="empty" style="grid-column:1/-1"><div class="big">✦</div>Top phim sẽ hiển thị khi backend cung cấp dữ liệu xếp hạng.<br>Không sử dụng danh sách phim giả.</div></div>
+</section>
+
+<section class="panel search-panel">
+ <div class="section-label">01 / HONGGUO SEARCH ENGINE</div>
+ <form class="search-row" id="searchForm">
+  <input id="searchInput" placeholder="Nhập tên phim cần tìm..." autocomplete="off">
+  <button class="primary" id="searchBtn">⌕ TÌM PHIM</button>
+ </form>
+ <p class="hint">Tìm kiếm thông tin phim từ nguồn dữ liệu được kết nối.</p>
+</section>
+<section class="section">
+ <div class="section-head"><h3>KẾT QUẢ TÌM KIẾM</h3><small id="resultCount">0 kết quả</small></div>
+ <div class="results" id="results"><div class="empty"><div class="big">⌕</div>Nhập tên phim để bắt đầu tìm kiếm.<br>Kết quả sẽ hiển thị tại đây.</div></div>
+</section>
+</div>
+<div class="workspace-side">
+<section class="section panel" id="episodes">
+ <div class="section-head"><h3>02 / EPISODE MANAGER</h3><small id="episodeCount">Chưa chọn phim</small></div>
+ <p class="subhead" id="selectedTitle">Chọn phim để xem danh sách tập.</p>
+ <div class="episodes" id="episodes"><div class="empty" style="grid-column:1/-1">Danh sách tập sẽ được tải từ nguồn dữ liệu.</div></div>
+ <div class="actions"><button class="secondary" id="selectAll">Chọn tất cả</button><button class="secondary" id="clearAll">Bỏ chọn</button><button class="primary" id="downloadSelected" type="button">↓ TẢI TẬP ĐÃ CHỌN</button></div><div class="message" id="episodeDownloadMessage">Chọn tập để xem các tùy chọn tải xuống được backend cung cấp.</div><div id="episodeDownloadArea"></div>
+</section>
+<section class="section panel" id="vietsub">
+ <div class="section-head"><h3>03 / VIETSUB PROCESSING</h3><small>VIDEO WORKSPACE</small></div>
+ <div class="upload"><div style="font-size:27px">⇧</div><strong style="font-size:13px">Tải video lên để xử lý VietSub</strong>
+ <p class="hint">Chỉ sử dụng video bạn có quyền truy cập và xử lý.</p>
+ <input type="file" id="videoInput" accept="video/*"><div class="file-name" id="fileName">Chưa chọn video</div></div>
+ <div class="actions"><button class="primary" id="processBtn" style="padding:13px 18px">✦ BẮT ĐẦU VIETSUB</button></div>
+ <div class="progress"><div class="bar" id="progressBar"></div></div>
+ <div class="message" id="processMessage">Đang chờ video và tập được chọn.</div><div id="downloadArea"></div>
+</section>
+</div>
+</main>
+<section class="section notice"><strong>THÔNG TIN KẾT NỐI</strong><br>Giao diện frontend đã sẵn sàng. Tìm phim, lấy danh sách tập và xử lý VietSub thực tế sẽ hoạt động sau khi cấu hình backend cùng các API tương thích. GitHub Pages chỉ lưu trữ giao diện, không tự chạy máy chủ xử lý video.</section>
+<footer>HONGGUO PRO · TV CHIẾN TD · PREMIUM STUDIO</footer>
+</div>
+
+<div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <section class="auth-card">
+  <button class="auth-close" type="button" id="closeAuth" aria-label="Đóng">×</button>
+  <div class="auth-mark">🎬</div>
+  <h2 id="authTitle">Chào mừng trở lại</h2>
+  <p>Tạo tài khoản HONGGUO PRO để lưu trạng thái đăng nhập trên trình duyệt này.</p>
+  <div class="auth-tabs">
+   <button class="auth-tab active" type="button" id="loginTab">ĐĂNG NHẬP</button>
+   <button class="auth-tab" type="button" id="registerTab">ĐĂNG KÝ</button>
+  </div>
+  <form id="authForm">
+   <label class="auth-field"><span>Tên đăng nhập</span><input id="authUsername" autocomplete="username" minlength="3" maxlength="32" required placeholder="Nhập tên đăng nhập"></label>
+   <label class="auth-field"><span>Mật khẩu</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Ít nhất 8 ký tự"></label>
+   <label class="auth-field" id="confirmField" hidden><span>Nhập lại mật khẩu</span><input id="authConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu"></label>
+   <button class="primary auth-submit" id="authSubmit" type="submit">ĐĂNG NHẬP</button>
+   <div class="auth-feedback" id="authFeedback" aria-live="polite"></div>
+  </form>
+  <div class="auth-foot">Bản hiện tại lưu tài khoản trên thiết bị/trình duyệt đang dùng. Đây chưa phải hệ thống tài khoản trực tuyến dùng chung giữa nhiều thiết bị.</div>
+ </section>
+</div>
+
+<script>
+
+// Tài khoản bản demo: lưu cục bộ, chỉ dùng trên trình duyệt/thiết bị hiện tại.
+const AUTH_USERS_KEY = "hongguo_pro_users_v1";
+const AUTH_SESSION_KEY = "hongguo_pro_session_v1";
+let authMode = "login";
+
+function readUsers(){
+ try{const value=JSON.parse(localStorage.getItem(AUTH_USERS_KEY)||"{}");return value&&typeof value==="object"?value:{}}
+ catch{return {}}
+}
+function bytesToHex(bytes){return Array.from(new Uint8Array(bytes)).map(v=>v.toString(16).padStart(2,"0")).join("")}
+function randomSalt(){
+ const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return bytesToHex(bytes);
+}
+async function passwordDigest(password,salt){
+ if(!crypto.subtle)throw new Error("Trình duyệt không hỗ trợ bảo mật mật khẩu. Hãy mở website bằng HTTPS.");
+ const encoder=new TextEncoder();
+ const key=await crypto.subtle.importKey("raw",encoder.encode(password),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:encoder.encode(salt),iterations:120000,hash:"SHA-256"},key,256);
+ return bytesToHex(bits);
+}
+function setAccountUI(username){
+ const logged=Boolean(username);
+ $("signedOutActions").hidden=logged;
+ $("signedInActions").hidden=!logged;
+ $("accountName").textContent=logged?"Xin chào, "+username:"";
+}
+function showAuth(mode){
+ authMode=mode;
+ $("authBackdrop").classList.add("open");
+ $("authTitle").textContent=mode==="register"?"Tạo tài khoản mới":"Chào mừng trở lại";
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("registerTab").classList.toggle("active",mode==="register");
+ $("confirmField").hidden=mode!=="register";
+ $("authConfirm").required=mode==="register";
+ $("authPassword").autocomplete=mode==="register"?"new-password":"current-password";
+ $("authSubmit").textContent=mode==="register"?"TẠO TÀI KHOẢN":"ĐĂNG NHẬP";
+ $("authFeedback").textContent="";
+ $("authForm").reset();
+ setTimeout(()=>$("authUsername").focus(),50);
+}
+function closeAuth(){$("authBackdrop").classList.remove("open")}
+$("openLogin").addEventListener("click",()=>showAuth("login"));
+$("openRegister").addEventListener("click",()=>showAuth("register"));
+$("loginTab").addEventListener("click",()=>showAuth("login"));
+$("registerTab").addEventListener("click",()=>showAuth("register"));
+$("closeAuth").addEventListener("click",closeAuth);
+$("authBackdrop").addEventListener("click",event=>{if(event.target===$("authBackdrop"))closeAuth()});
+$("logoutBtn").addEventListener("click",()=>{
+ localStorage.removeItem(AUTH_SESSION_KEY);setAccountUI("");
+});
+$("authForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const username=$("authUsername").value.trim();
+ const password=$("authPassword").value;
+ const feedback=$("authFeedback");
+ if(!/^[a-zA-Z0-9_.-]{3,32}$/.test(username)){
+  feedback.textContent="Tên đăng nhập cần 3–32 ký tự: chữ, số, dấu chấm, gạch ngang hoặc gạch dưới.";return;
+ }
+ if(password.length<8){feedback.textContent="Mật khẩu cần ít nhất 8 ký tự.";return}
+ const users=readUsers();
+ const key=username.toLowerCase();
+ $("authSubmit").disabled=true;
+ feedback.textContent="Đang kiểm tra...";
+ try{
+  if(authMode==="register"){
+   if(users[key]){feedback.textContent="Tên đăng nhập này đã được sử dụng.";return}
+   if(password!==$("authConfirm").value){feedback.textContent="Hai mật khẩu chưa trùng khớp.";return}
+   const salt=randomSalt();
+   users[key]={username,salt,hash:await passwordDigest(password,salt),createdAt:Date.now()};
+   localStorage.setItem(AUTH_USERS_KEY,JSON.stringify(users));
+  }else{
+   const record=users[key];
+   if(!record){feedback.textContent="Không tìm thấy tài khoản. Hãy đăng ký trước.";return}
+   const digest=await passwordDigest(password,record.salt);
+   if(digest!==record.hash){feedback.textContent="Tên đăng nhập hoặc mật khẩu không đúng.";return}
+   record.username=record.username||username;
+  }
+  localStorage.setItem(AUTH_SESSION_KEY,username);
+  setAccountUI(username);closeAuth();
+ }catch(error){
+  feedback.textContent=error.message||"Không thể lưu tài khoản trên trình duyệt này.";
+ }finally{$("authSubmit").disabled=false}
+});
+(function restoreLocalAccount(){
+ try{const username=localStorage.getItem(AUTH_SESSION_KEY);if(username&&readUsers()[username.toLowerCase()])setAccountUI(username);else setAccountUI("")}
+ catch{setAccountUI("")}
+})();
+
+const API_BASE = ""; // Điền URL backend khi đã triển khai.
+const $ = id => document.getElementById(id);
+let movies = [], selectedMovie = null, selectedEpisodes = new Set();
+
+let topMovies = [];
+function safeDirectUrl(value){
+ try{const u=new URL(String(value||""),location.href);return /^https?:$/.test(u.protocol)?u.href:""}catch{return ""}
+}
+function renderTopMovies(){
+ const host=$("topMovies");host.innerHTML="";
+ if(!topMovies.length){host.innerHTML='<div class="empty" style="grid-column:1/-1">Chưa có dữ liệu top phim từ backend.</div>';return}
+ topMovies.slice(0,9).forEach((movie,index)=>{
+  const card=document.createElement("article");card.className="top-card";
+  const rank=document.createElement("span");rank.className="top-rank";rank.textContent="#"+(index+1);
+  const poster=document.createElement("img");poster.className="top-poster";poster.alt="Poster phim";
+  poster.src=safeDirectUrl(movie.poster)||"";poster.onerror=()=>poster.style.visibility="hidden";
+  const info=document.createElement("div");info.className="top-info";
+  const title=document.createElement("strong");title.textContent=movie.title||"Phim chưa có tên";
+  const meta=document.createElement("small");meta.textContent=[movie.year,movie.episodeCount?movie.episodeCount+" tập":null,movie.category].filter(Boolean).join(" · ")||"Hồng Quả";
+  const choose=document.createElement("button");choose.className="secondary";choose.textContent="CHỌN PHIM";
+  choose.addEventListener("click",async()=>{
+   const idx=movies.findIndex(m=>String(m.id)===String(movie.id));
+   if(idx>=0){await loadMovie(idx);$("selectedTitle").scrollIntoView({behavior:"smooth",block:"center"});return}
+   if(movie.id==null){$("topStatus").textContent="Thiếu mã phim từ nguồn";return}
+   selectedMovie=movie;selectedEpisodes.clear();$("selectedTitle").textContent=movie.title||"Phim";$("episodeCount").textContent="Đang tải...";
+   $("episodes").innerHTML='<div class="empty" style="grid-column:1/-1">Đang tải danh sách tập...</div>';
+   await loadMovieObject(movie);
+   $("selectedTitle").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  info.append(title,meta,choose);card.append(rank,poster,info);host.append(card);
+ });
+}
+async function loadTopMovies(){
+ if(!API_BASE){$("topStatus").textContent="Backend chưa kết nối";return}
+ $("topStatus").textContent="Đang tải...";
+ try{
+  const response=await fetch(`${API_BASE}/api/hongguo/top`);
+  if(!response.ok)throw new Error("Nguồn top phim không khả dụng");
+  const data=await response.json();topMovies=Array.isArray(data.results)?data.results:(Array.isArray(data.movies)?data.movies:[]);
+  $("topStatus").textContent=topMovies.length+" phim";renderTopMovies();
+ }catch(err){$("topStatus").textContent="Chưa tải được";$("topMovies").innerHTML=`<div class="empty" style="grid-column:1/-1">${escapeHTML(err.message)}. Cần API /api/hongguo/top.</div>`}
+}
+async function loadMovieObject(movie){
+ try{
+  let episodes=movie.episodes;
+  if(!Array.isArray(episodes)){
+   const response=await fetch(`${API_BASE}/api/hongguo/episodes?id=${encodeURIComponent(movie.id)}`);
+   if(!response.ok)throw new Error("Không lấy được danh sách tập.");
+   const data=await response.json();episodes=data.episodes;
+  }
+  if(!Array.isArray(episodes))throw new Error("Dữ liệu tập không hợp lệ.");
+  selectedMovie.episodes=episodes;renderEpisodes(episodes);
+ }catch(err){$("episodeCount").textContent="Chưa có dữ liệu";$("episodes").innerHTML=`<div class="empty" style="grid-column:1/-1">${escapeHTML(err.message)}</div>`}
+}
+
+function escapeHTML(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showEmpty(message){$("results").innerHTML=`<div class="empty"><div class="big">⌕</div>${escapeHTML(message)}</div>`;}
+$("searchForm").addEventListener("submit",async e=>{
+ e.preventDefault();const query=$("searchInput").value.trim();if(!query){$("searchInput").focus();return}
+ if(!API_BASE){showEmpty("Chưa kết nối máy chủ tìm kiếm Hồng Quả. Cần cấu hình API backend để nhận kết quả thật.");$("resultCount").textContent="Chưa kết nối";return}
+ $("searchBtn").disabled=true;$("searchBtn").textContent="ĐANG TÌM...";showEmpty("Đang tìm kiếm dữ liệu phim...");
+ try{const response=await fetch(`${API_BASE}/api/hongguo/search?q=${encodeURIComponent(query)}`);if(!response.ok)throw new Error("Máy chủ tìm kiếm trả về lỗi.");const data=await response.json();movies=Array.isArray(data.results)?data.results:[];renderMovies();}
+ catch(err){showEmpty("Không thể kết nối máy chủ: "+err.message)}
+ finally{$("searchBtn").disabled=false;$("searchBtn").textContent="⌕ TÌM PHIM"}
+});
+function renderMovies(){
+ $("resultCount").textContent=movies.length+" kết quả";if(!movies.length){showEmpty("Không tìm thấy kết quả phù hợp.");return}
+ $("results").innerHTML="";
+ movies.forEach((movie,index)=>{
+  const card=document.createElement("article");card.className="movie";
+  const poster=document.createElement("img");poster.className="poster";poster.alt="Poster phim";poster.src=movie.poster||"";poster.onerror=()=>{poster.style.visibility="hidden"};
+  const info=document.createElement("div");info.className="movie-info";
+  const title=document.createElement("h4");title.textContent=movie.title||"Phim chưa có tên";
+  const meta=document.createElement("p");meta.textContent="Nguồn: "+(movie.source||"Hồng Quả");
+  const count=document.createElement("p");count.textContent="Số tập: "+(Number.isInteger(movie.episodeCount)?movie.episodeCount:"Chưa xác định");
+  const button=document.createElement("button");button.className="secondary";button.textContent="XEM DANH SÁCH TẬP";button.addEventListener("click",()=>loadMovie(index));
+  info.append(title,meta,count,button);card.append(poster,info);$("results").append(card);
+ });
+}
+async function loadMovie(index){
+ const movie=movies[index];selectedMovie=movie;selectedEpisodes.clear();$("selectedTitle").textContent=movie.title||"Phim";$("episodeCount").textContent="Đang tải...";
+ $("episodes").innerHTML='<div class="empty" style="grid-column:1/-1">Đang tải danh sách tập...</div>';
+ try{let episodes=movie.episodes;if(!Array.isArray(episodes)){if(!API_BASE)throw new Error("Chưa kết nối API danh sách tập.");const response=await fetch(`${API_BASE}/api/hongguo/episodes?id=${encodeURIComponent(movie.id)}`);if(!response.ok)throw new Error("Không lấy được danh sách tập.");const data=await response.json();episodes=data.episodes}
+ if(!Array.isArray(episodes))throw new Error("Dữ liệu tập không hợp lệ.");selectedMovie.episodes=episodes;renderEpisodes(episodes);}
+ catch(err){$("episodeCount").textContent="Chưa có dữ liệu";$("episodes").innerHTML=`<div class="empty" style="grid-column:1/-1">${escapeHTML(err.message)}</div>`}
+}
+function renderEpisodes(episodes){
+ $("episodeCount").textContent=episodes.length+" tập";$("episodes").innerHTML="";
+ episodes.forEach(ep=>{
+  const id=String(typeof ep==="object"?ep.id:ep),label=typeof ep==="object"?(ep.title||ep.number||id):ep;
+  const button=document.createElement("button");button.className="ep";button.textContent="Tập "+label;
+  button.addEventListener("click",()=>{if(selectedEpisodes.has(id)){selectedEpisodes.delete(id);button.classList.remove("active")}else{selectedEpisodes.add(id);button.classList.add("active")}updateSelection()});
+  $("episodes").append(button);
+ });updateSelection();
+}
+
+function updateSelection(){
+ $("episodeCount").textContent=`${selectedMovie?.episodes?.length||0} tập · Đã chọn ${selectedEpisodes.size}`;
+ $("episodeDownloadMessage").textContent=selectedEpisodes.size?`Đã chọn ${selectedEpisodes.size} tập. Nhấn tải để kiểm tra link tải trực tiếp được cấp quyền.`:"Chọn tập để xem các tùy chọn tải xuống được backend cung cấp.";
+}
+$("downloadSelected").addEventListener("click",()=>{
+ const area=$("episodeDownloadArea");area.innerHTML="";
+ if(!selectedMovie||!selectedEpisodes.size){$("episodeDownloadMessage").textContent="Hãy chọn ít nhất một tập.";return}
+ const episodes=selectedMovie.episodes||[];
+ const chosen=episodes.filter(ep=>selectedEpisodes.has(String(typeof ep==="object"?ep.id:ep)));
+ const links=chosen.map((ep,index)=>({ep,url:safeDirectUrl(typeof ep==="object"?(ep.downloadUrl||ep.download_url||ep.url):"")})).filter(x=>x.url);
+ if(!links.length){$("episodeDownloadMessage").textContent="Backend chưa cung cấp link tải trực tiếp cho các tập đã chọn. Không thể tạo link tải từ mã tập.";return}
+ $("episodeDownloadMessage").textContent=`Có ${links.length}/${chosen.length} link tải trực tiếp hợp lệ từ nguồn.`;
+ links.forEach(({ep},index)=>{
+  const url=safeDirectUrl(ep.downloadUrl||ep.download_url||ep.url);
+  const a=document.createElement("a");a.className="secondary";a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+  a.textContent="↓ "+(typeof ep==="object"?(ep.title||"Tập "+(ep.number||index+1)):"Tập "+ep);
+  a.download="";area.append(a);
+ });
+});
+
+$("selectAll").onclick=()=>{if(!selectedMovie?.episodes)return;selectedMovie.episodes.forEach(ep=>selectedEpisodes.add(String(typeof ep==="object"?ep.id:ep)));renderEpisodes(selectedMovie.episodes)};
+$("clearAll").onclick=()=>{selectedEpisodes.clear();if(selectedMovie?.episodes)renderEpisodes(selectedMovie.episodes)};
+$("videoInput").addEventListener("change",()=>{const file=$("videoInput").files[0];$("fileName").textContent=file?file.name:"Chưa chọn video"});
+$("processBtn").addEventListener("click",async()=>{
+ const file=$("videoInput").files[0];if(!file){$("processMessage").textContent="Hãy chọn video trước.";return}
+ if(!selectedEpisodes.size){$("processMessage").textContent="Hãy chọn ít nhất một tập.";return}
+ if(!API_BASE){$("processMessage").textContent="Chưa cấu hình máy chủ xử lý VietSub. Cần backend có API /api/vietsub/jobs.";return}
+ const button=$("processBtn");button.disabled=true;$("downloadArea").innerHTML="";$("progressBar").style.width="5%";$("processMessage").textContent="Đang gửi video lên máy chủ...";
+ try{const form=new FormData();form.append("video",file);form.append("movieId",selectedMovie?.id||"");form.append("episodeIds",JSON.stringify([...selectedEpisodes]));
+ const response=await fetch(`${API_BASE}/api/vietsub/jobs`,{method:"POST",body:form});if(!response.ok)throw new Error("Không thể tạo tác vụ VietSub.");
+ const job=await response.json();if(!job.id)throw new Error("Máy chủ không trả về mã tác vụ.");$("progressBar").style.width="15%";$("processMessage").textContent="Đã tạo tác vụ. Đang chờ máy chủ xử lý...";await pollJob(job.id);}
+ catch(err){$("processMessage").textContent=err.message}finally{button.disabled=false}
+});
+async function pollJob(id){
+ for(let i=0;i<120;i++){const response=await fetch(`${API_BASE}/api/vietsub/jobs/${encodeURIComponent(id)}`);if(!response.ok)throw new Error("Không đọc được trạng thái xử lý.");
+ const job=await response.json(),progress=Math.max(0,Math.min(100,Number(job.progress)||0));$("progressBar").style.width=progress+"%";$("processMessage").textContent=job.message||"Đang xử lý VietSub...";
+ if(job.status==="completed"){$("progressBar").style.width="100%";$("processMessage").textContent="Hoàn thành!";if(job.downloadUrl){const a=document.createElement("a");a.href=job.downloadUrl;a.textContent="⬇ TẢI VIDEO VIETSUB";a.className="secondary";a.style.display="inline-block";a.style.marginTop="14px";a.style.textDecoration="none";$("downloadArea").replaceChildren(a)}return}
+ if(job.status==="failed")throw new Error(job.message||"Xử lý thất bại.");await new Promise(resolve=>setTimeout(resolve,3000))}
+ throw new Error("Đã hết thời gian chờ. Kiểm tra lại tác vụ trên máy chủ.")
+}
+
+loadTopMovies();
+</script>
+</body>
+</html>
