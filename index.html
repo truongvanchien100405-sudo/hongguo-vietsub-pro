@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050508">
+<title>HONGGUO PRO | TV CHIẾN TD</title>
+<style>
+:root{
+ --bg:#050508;
+ --surface:rgba(16,16,24,.76);
+ --stroke:rgba(255,255,255,.08);
+ --stroke-bright:rgba(255,255,255,.17);
+ --text:#f5f4f8;
+ --muted:#9594a3;
+ --red:#ff2e5b;
+ --red2:#ff6b8b;
+ --violet:#7c3aed;
+ --cyan:#22d3ee;
+ --gold:#f5c451;
+ --gold2:#fff0b5;
+ --green:#34d399;
+ --amber:#fbbf24;
+ --momo:#d82d8b;
+ --radius:24px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--text);
+ font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ background:var(--bg);
+ min-height:100vh;overflow-x:hidden;
+ padding-bottom:env(safe-area-inset-bottom)
+}
+.bg-mesh{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:
+  radial-gradient(64rem 42rem at 8% -10%, rgba(255,46,91,.18), transparent 60%),
+  radial-gradient(54rem 38rem at 92% 8%, rgba(124,58,237,.16), transparent 60%),
+  radial-gradient(48rem 36rem at 50% 105%, rgba(34,211,238,.08), transparent 60%),
+  #050508
+}
+.bg-grid{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:
+  linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+ background-size:56px 56px;
+ -webkit-mask-image:radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 100%);
+ mask-image:radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 100%)
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+/* App Shell: Widescreen PC + Mobile */
+.app-shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;width:100%}
+.sidebar{
+ position:sticky;top:0;height:100vh;padding:22px 16px;
+ background:rgba(10,10,16,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border-right:1px solid var(--stroke);display:flex;flex-direction:column;gap:18px;z-index:30
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+ width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:20px;
+ background:linear-gradient(145deg,#ff2e5b,#6d28d9);box-shadow:0 8px 26px rgba(255,46,91,.35)
+}
+.brand h1{
+ margin:0;font-size:16px;font-weight:900;letter-spacing:1.1px;
+ background:linear-gradient(90deg,#ffffff,#d8d4e8);-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.brand small{display:block;color:var(--red2);font-size:9px;letter-spacing:2.2px;font-weight:800;margin-top:2px}
+.nav-list{display:flex;flex-direction:column;gap:6px}
+.nav-btn{
+ width:100%;text-align:left;border:1px solid transparent;background:transparent;
+ color:var(--muted);padding:11px 14px;border-radius:14px;font-size:13px;font-weight:700;
+ display:flex;align-items:center;gap:10px;transition:.18s
+}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav-btn.active{color:#fff;background:linear-gradient(120deg,rgba(255,46,91,.2),rgba(124,58,237,.2));border-color:rgba(255,107,139,.35)}
+.side-foot{margin-top:auto;padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--stroke);font-size:11px;color:var(--muted);line-height:1.5}
+
+.main-col{min-width:0;display:flex;flex-direction:column}
+header{
+ position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+ padding:14px clamp(16px,2.5vw,36px);background:rgba(9,9,14,.76);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--stroke)
+}
+.mobile-brand{display:none;align-items:center;gap:10px}
+.right-hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+#authBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status{
+ display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+ font-size:10px;font-weight:800;letter-spacing:.7px;white-space:nowrap;
+ color:#ff8fa6;background:rgba(255,46,91,.09);border:1px solid rgba(255,46,91,.24)
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+
+.chip{
+ display:flex;align-items:center;gap:10px;padding:5px 13px 5px 6px;border-radius:999px;
+ background:linear-gradient(135deg,rgba(255,46,91,.16),rgba(124,58,237,.16));border:1px solid rgba(255,107,139,.38)
+}
+.chip.admin{background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(120,75,12,.26));border-color:rgba(245,196,81,.6)}
+.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,#ff2e5b,#8b5cf6)}
+.chip.admin .avatar{color:#1a1204;background:linear-gradient(135deg,#f5c451,#fff3c4)}
+.chip-info{display:flex;flex-direction:column;line-height:1.15}
+.chip-name{font-size:13px;font-weight:900;background:linear-gradient(90deg,#fff,#ff99b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip.admin .chip-name{background:linear-gradient(90deg,#fff5cc,#f5c451);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip-bal{font-size:10px;color:var(--green);font-weight:700;margin-top:2px}
+.tag{font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.12)}
+
+.content{width:100%;max-width:1760px;margin:0 auto;padding:24px clamp(14px,2.5vw,36px) 72px}
+/* Hero Banner */
+.hero-visual{
+ position:relative;overflow:hidden;height:clamp(240px,34vw,420px);
+ margin-bottom:22px;border-radius:var(--radius);
+ border:1px solid rgba(186,164,255,.28);
+ background:#05050b;
+ box-shadow:0 24px 64px rgba(0,0,0,.62), 0 0 40px rgba(124,58,237,.18);
+}
+.hero-img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;
+ animation:heroZoom 22s ease-in-out infinite alternate;
+ will-change:transform;
+}
+@keyframes heroZoom{
+ from{transform:scale(1) translate3d(0,0,0)}
+ to{transform:scale(1.07) translate3d(0,-6px,0)}
+}
+#sinhTuCanvas{
+ position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+ mix-blend-mode:screen;opacity:.75;
+}
+.hero-visual::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  linear-gradient(to top, rgba(5,5,8,.72) 0%, transparent 32%),
+  radial-gradient(ellipse at center, transparent 48%, rgba(5,5,8,.48) 100%);
+}
+
+.bento{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,.65fr);gap:20px;align-items:start}
+.card{
+ position:relative;overflow:hidden;background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid var(--stroke);border-radius:var(--radius);padding:clamp(18px,2.2vw,26px);margin-bottom:20px
+}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-kicker{font-size:10px;letter-spacing:2.2px;color:var(--red2);font-weight:800;display:block}
+.sec-head h3{margin:3px 0 0;font-size:16px;font-weight:800}
+.sec-badge{font-size:10px;font-weight:800;color:#b8b6c7;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--stroke)}
+.row{display:flex;gap:10px}
+input,select{width:100%;min-height:46px;background:rgba(8,8,13,.88);border:1px solid var(--stroke-bright);border-radius:14px;padding:11px 15px;color:#fff;outline:none;font-size:14px}
+input:focus{border-color:var(--red2);box-shadow:0 0 0 4px rgba(255,46,91,.16)}
+.primary{min-height:46px;border:0;border-radius:14px;padding:11px 20px;color:#fff;font-weight:800;font-size:12px;letter-spacing:.4px;white-space:nowrap;background:linear-gradient(120deg,#ff2e5b,#c026d3)}
+.secondary{min-height:42px;border:1px solid var(--stroke-bright);background:rgba(255,255,255,.05);color:#ecebf2;border-radius:12px;padding:9px 14px;font-size:12px;font-weight:700;white-space:nowrap}
+.gold{min-height:38px;border:1px solid rgba(245,196,81,.55);background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(146,95,12,.35));color:var(--gold2);border-radius:11px;padding:7px 12px;font-size:11px;font-weight:900;white-space:nowrap}
+.approve{min-height:34px;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.16);color:#6ee7b7;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.danger{min-height:34px;border:1px solid rgba(255,92,118,.5);background:rgba(255,46,91,.16);color:#ff9dad;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.trend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trend-item{padding:15px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--stroke);display:flex;flex-direction:column;gap:8px}
+.trend-item .rank{width:fit-content;font-size:10px;font-weight:900;padding:3px 8px;border-radius:7px;background:linear-gradient(120deg,#ff2e5b,#8b5cf6);color:#fff}
+.empty{border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.episodes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.ep{min-height:44px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);color:#d0cedb;padding:10px 4px;border-radius:12px;font-size:12px;font-weight:700}
+.ep.active{background:linear-gradient(135deg,rgba(255,46,91,.35),rgba(124,58,237,.35));border-color:var(--red2);color:#fff}
+.upload-box{border:1px dashed rgba(255,107,139,.38);border-radius:18px;padding:22px 16px;background:linear-gradient(145deg,rgba(255,46,91,.06),rgba(124,58,237,.05));text-align:center}
+.progress{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:14px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff2e5b,#a78bfa,#22d3ee);transition:width .3s}
+
+/* QR Payment Box in Deposit Modal */
+.qr-card{
+ display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;
+ padding:14px;border-radius:18px;margin-bottom:14px;
+ background:linear-gradient(135deg,rgba(216,45,139,.14),rgba(255,255,255,.03));
+ border:1px solid rgba(216,45,139,.42)
+}
+.qr-frame{background:#fff;padding:8px;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.qr-frame img{display:block;width:100%;height:auto;border-radius:10px}
+.qr-meta strong{display:block;font-size:14px;color:#fff;margin-bottom:4px}
+.qr-meta .momo-pill{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 9px;border-radius:999px;background:rgba(216,45,139,.25);color:#ff9ad1;margin-bottom:8px}
+.qr-meta p{margin:0 0 8px;font-size:12px;color:var(--muted);line-height:1.5}
+.memo-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:11px;background:rgba(8,8,14,.85);border:1px solid var(--stroke-bright);font-size:12px}
+.memo-box code{color:var(--gold2);font-weight:800;word-break:break-all}
+
+.req-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.req-item{padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--stroke);font-size:12px;line-height:1.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800}
+.badge.pending{background:rgba(251,191,36,.18);color:var(--amber);border:1px solid rgba(251,191,36,.4)}
+.badge.approved{background:rgba(52,211,153,.18);color:var(--green);border:1px solid rgba(52,211,153,.4)}
+.badge.rejected{background:rgba(255,46,91,.18);color:#ff9dad;border:1px solid rgba(255,46,91,.4)}
+
+.backdrop{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,3,7,.82);backdrop-filter:blur(10px)}
+.backdrop.open{display:flex}
+.modal{width:min(1120px,100%);max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(160deg,#141320,#0b0b12);border:1px solid var(--stroke-bright);border-radius:26px;padding:clamp(18px,2.5vw,28px)}
+.modal.narrow{width:min(580px,100%)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.mhead h3{margin:0;font-size:18px;font-weight:900}
+.xbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--stroke-bright);background:rgba(255,255,255,.06);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.04);padding:5px;border-radius:14px;margin-bottom:16px}
+.tabs.two{grid-template-columns:1fr 1fr}
+.tab{min-height:40px;border:0;background:none;color:var(--muted);padding:8px;border-radius:10px;font-weight:800;font-size:12px}
+.tab.active{background:linear-gradient(120deg,rgba(255,46,91,.3),rgba(124,58,237,.3));color:#fff}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11px;color:#c9c6d6;margin-bottom:6px;font-weight:700}
+.err{color:#ff7a96;font-size:11px;min-height:16px;margin-bottom:8px}
+.ok{color:var(--green);font-size:11px;min-height:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:rgba(255,255,255,.035);border:1px solid var(--stroke);border-radius:18px;padding:16px}
+.kpi small{color:var(--muted);font-size:10px;letter-spacing:1.2px;font-weight:800;display:block}
+.kpi strong{font-size:20px;color:var(--gold2);margin-top:6px;display:block;font-weight:900}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--stroke);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
+th{background:rgba(255,255,255,.04);color:#c9c6d6;font-size:11px}
+.toast{
+ position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:200;
+ padding:12px 18px;border-radius:14px;max-width:92vw;text-align:center;font-size:12px;font-weight:700;color:#fff;
+ background:rgba(20,19,32,.96);border:1px solid rgba(255,107,139,.45);opacity:0;transition:.22s;pointer-events:none
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1120px){.bento{grid-template-columns:1fr}.episodes{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.app-shell{grid-template-columns:1fr}.sidebar{display:none}.mobile-brand{display:flex}.trend-grid,.kpis{grid-template-columns:1fr}}
+@media(max-width:600px){
+ header{flex-direction:column;align-items:stretch;gap:10px}
+ .right-hdr{justify-content:space-between;width:100%;margin-left:0}
+ #authBar{width:100%;justify-content:flex-start}
+ .status{display:none}
+ .row.stack-sm{flex-direction:column}
+ .row.stack-sm .primary{width:100%}
+ .episodes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .qr-card{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .qr-frame{width:190px}
+ .memo-box{width:100%;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<div class="app-shell">
+ <aside class="sidebar">
+  <div class="brand">
+   <div class="logo">🎬</div>
+   <div><h1>HONGGUO PRO</h1><small>TV CHIẾN TD</small></div>
+  </div>
+  <nav class="nav-list">
+   <button class="nav-btn active" type="button" data-go="secSearch">⌕ Tìm kiếm phim</button>
+   <button class="nav-btn" type="button" data-go="secTrend">🔥 Bảng xếp hạng</button>
+   <button class="nav-btn" type="button" data-go="secEp">🎞 Quản lý tập</button>
+   <button class="nav-btn" type="button" data-go="secSub">⚡ Xử lý VietSub</button>
+   <button class="nav-btn" type="button" id="sideDepBtn">💳 Nạp tiền MoMo QR</button>
+  </nav>
+  <div class="side-foot">
+   <strong>Chờ Admin duyệt</strong><br>
+   Mọi lệnh nạp đều lưu mốc thời gian gửi &amp; thời gian duyệt, chỉ cộng ví sau khi Admin phê duyệt.
+   <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px">
+    <strong style="color:#fff">Hỗ trợ / Liên hệ:</strong>
+    <a href="https://zalo.me/0382626163" target="_blank" style="color:#22d3ee;text-decoration:none;font-weight:700">💬 Zalo: 0382626163</a>
+    <a href="https://www.facebook.com/share/1GNu4phgdj/?mibextid=wwXIfr" target="_blank" style="color:#60a5fa;text-decoration:none;font-weight:700">📘 Facebook: TV Chiến TD</a>
+   </div>
+  </div>
+ </aside>
+
+ <div class="main-col">
+  <header>
+   <div class="mobile-brand brand">
+    <div class="logo">🎬</div>
+    <div><h1>HONGGUO PRO</h1><small>TV CHIẾN TD</small></div>
+   </div>
+   <div class="right-hdr">
+    <div id="authBar">
+     <button class="primary" type="button" id="fallbackLoginBtn">Đăng nhập / Đăng ký</button>
+    </div>
+    <div class="status"><span class="status-dot"></span> BACKEND STANDBY</div>
+   </div>
+  </header>
+
+  <div class="content">
+   <section class="hero-visual" aria-label="Banner">
+    <img class="hero-img" src="hero-chess.png.jpeg" alt="">
+   </section>
+
+   <main class="bento">
+    <div>
+     <section class="card" id="secSearch">
+      <div class="sec-head">
+       <div><span class="sec-kicker">01 / DISCOVERY</span><h3>Tìm kiếm &amp; Khám phá phim</h3></div>
+       <span class="sec-badge">HONGGUO ENGINE</span>
+      </div>
+      <form class="row stack-sm" id="searchForm">
+       <input id="searchInput" placeholder="Nhập tên phim, diễn viên hoặc từ khóa..." autocomplete="off">
+       <button class="primary" type="submit">⌕ TÌM PHIM</button>
+      </form>
+      <div id="results" style="margin-top:16px">
+       <div class="empty">Chưa cấu hình API backend tìm kiếm phim.</div>
+      </div>
+     </section>
+
+     <section class="card" id="secTrend">
+      <div class="sec-head">
+       <div><span class="sec-kicker">TRENDING / READY</span><h3>Bảng xếp hạng phim nổi bật</h3></div>
+       <span class="sec-badge">LIVE SYNC</span>
+      </div>
+      <div class="trend-grid">
+       <div class="trend-item"><span class="rank">#1</span><strong>Chờ dữ liệu backend</strong><small>API /api/hongguo/top</small></div>
+       <div class="trend-item"><span class="rank">#2</span><strong>Cập nhật tự động</strong><small>Không dùng phim giả</small></div>
+       <div class="trend-item"><span class="rank">#3</span><strong>Hỗ trợ đa thiết bị</strong><small>PC · iOS · Android</small></div>
+      </div>
+     </section>
+    </div>
+
+    <div>
+     <section class="card" id="secEp">
+      <div class="sec-head">
+       <div><span class="sec-kicker">02 / EPISODE MANAGER</span><h3>Quản lý danh sách tập</h3></div>
+       <span class="sec-badge" id="epCount">Đã chọn 0 tập</span>
+      </div>
+      <div class="episodes" id="episodes"></div>
+      <div class="row" style="flex-wrap:wrap">
+       <button class="secondary" type="button" id="selectAll">Chọn tất cả</button>
+       <button class="secondary" type="button" id="clearAll">Bỏ chọn</button>
+      </div>
+     </section>
+
+     <section class="card" id="secSub">
+      <div class="sec-head">
+       <div><span class="sec-kicker">03 / AI VIETSUB</span><h3>Xử lý phụ đề video</h3></div>
+       <span class="sec-badge">WORKSPACE</span>
+      </div>
+      <div class="upload-box">
+       <div style="font-size:22px;margin-bottom:6px">⇧</div>
+       <div style="font-size:13px;font-weight:700;margin-bottom:6px">Tải video lên từ thiết bị</div>
+       <input type="file" id="videoInput" accept="video/*">
+       <div id="fileName" style="font-size:12px;color:var(--green);margin-top:10px;word-break:break-all">Chưa chọn video</div>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div id="procMsg" style="font-size:12px;color:var(--muted);margin-top:9px">Hệ thống sẵn sàng.</div>
+     </section>
+    </div>
+   </main>
+
+   <footer class="card" style="margin-top:6px;text-align:center;padding:18px">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Cần hỗ trợ nạp tiền hoặc báo lỗi? Liên hệ trực tiếp:</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+     <a href="https://zalo.me/0382626163" target="_blank" class="secondary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-color:rgba(34,211,238,.4);color:#67e8f9">💬 Zalo: 0382626163</a>
+     <a href="https://www.facebook.com/share/1GNu4phgdj/?mibextid=wwXIfr" target="_blank" class="secondary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-color:rgba(96,165,250,.4);color:#93c5fd">📘 Facebook</a>
+    </div>
+   </footer>
+  </div>
+ </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="backdrop" id="authModal">
+ <div class="modal narrow">
+  <div class="mhead"><h3>Tài khoản</h3><button class="xbtn" type="button" data-close="authModal">✕</button></div>
+  <div class="tabs two">
+   <button class="tab active" type="button" id="tabLogin">Đăng nhập</button>
+   <button class="tab" type="button" id="tabReg">Đăng ký</button>
+  </div>
+  <form id="loginForm">
+   <div class="field"><label>Tên đăng nhập</label><input id="loginUser" required autocomplete="username" placeholder="Nhập tên đăng nhập"></div>
+   <div class="field"><label>Mật khẩu</label><input id="loginPass" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu"></div>
+   <div class="err" id="loginErr"></div>
+   <button class="primary" style="width:100%" type="submit">Đăng nhập</button>
+  </form>
+  <form id="regForm" style="display:none">
+   <div class="field"><label>Tên đăng nhập mới (3-24 ký tự, chữ/số/_)</label><input id="regUser" required autocomplete="username" placeholder="Ví dụ: chien_td99"><div id="regUserMsg"></div></div>
+   <div class="field"><label>Mật khẩu (&gt;= 6 ký tự)</label><input id="regPass" type="password" required autocomplete="new-password" placeholder="Tạo mật khẩu"></div>
+   <div class="field"><label>Nhập lại mật khẩu</label><input id="regPass2" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu"></div>
+   <div class="err" id="regErr"></div>
+   <button class="primary" style="width:100%" type="submit">Đăng ký</button>
+  </form>
+ </div>
+</div>
+
+<!-- Deposit Modal with MoMo QR + Pending Admin Approval + Timestamps -->
+<div class="backdrop" id="depModal">
+ <div class="modal narrow">
+  <div class="mhead"><h3>Nạp tiền vào ví (Chờ Admin duyệt)</h3><button class="xbtn" type="button" data-close="depModal">✕</button></div>
+  <div class="qr-card">
+   <div class="qr-frame">
+    <img id="qrImg" src="qr-momo.jpg.jpeg" alt="Mã QR MoMo TRUONG VAN CHIEN">
+   </div>
+   <div class="qr-meta">
+    <span class="momo-pill">MOMO · VIETQR / NAPAS 247</span>
+    <strong>TRUONG VAN CHIEN</strong>
+    <p>Số TK/Ví: *******092<br>Quét QR chuyển khoản đúng nội dung, sau đó gửi yêu cầu chờ Admin duyệt.</p>
+    <div class="memo-box">
+     <code id="memoText">NAP GUEST</code>
+     <button class="secondary" type="button" id="copyMemoBtn" style="min-height:32px;padding:4px 10px;font-size:11px">Copy</button>
+    </div>
+   </div>
+  </div>
+  <div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+   <button class="secondary amt" type="button" data-v="50000">50.000đ</button>
+   <button class="secondary amt" type="button" data-v="100000">100.000đ</button>
+   <button class="secondary amt" type="button" data-v="200000">200.000đ</button>
+   <button class="secondary amt" type="button" data-v="500000">500.000đ</button>
+  </div>
+  <form id="depForm">
+   <div class="field"><label>Số tiền (VNĐ)</label><input id="depAmt" type="number" min="10000" step="1000" value="100000" required></div>
+   <button class="primary" style="width:100%" type="submit">Gửi yêu cầu nạp (Chờ Admin duyệt)</button>
+  </form>
+  <div id="depNotice" style="font-size:12px;color:var(--amber);margin-top:10px;line-height:1.5"></div>
+  <div class="sec-head" style="margin-top:18px;margin-bottom:8px">
+   <div><span class="sec-kicker">LỊCH SỬ NẠP CỦA BẠN</span><h3 style="font-size:14px">Trạng thái &amp; Mốc thời gian</h3></div>
+  </div>
+  <div class="req-list" id="myDeposits"></div>
+ </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="backdrop" id="adminModal">
+ <div class="modal">
+  <div class="mhead"><h3>👑 Bảng điều khiển ADMIN</h3><button class="xbtn" type="button" data-close="adminModal">✕</button></div>
+  <div class="kpis">
+   <div class="kpi"><small>CHỜ DUYỆT</small><strong id="kPending">0</strong></div>
+   <div class="kpi"><small>TỔNG TÀI KHOẢN</small><strong id="kUsers">0</strong></div>
+   <div class="kpi"><small>TỔNG TIỀN ĐÃ DUYỆT</small><strong id="kDep">0đ</strong></div>
+   <div class="kpi"><small>TỔNG SỐ DƯ VÍ</small><strong id="kBal">0đ</strong></div>
+  </div>
+  <div class="tabs" style="max-width:460px">
+   <button class="tab active" type="button" id="aTabReq">Duyệt nạp</button>
+   <button class="tab" type="button" id="aTabUsers">Tài khoản</button>
+   <button class="tab" type="button" id="aTabLogs">Nhật ký</button>
+  </div>
+  <div id="aReqBox">
+   <div class="twrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Mã</th><th>Tài khoản</th><th>Số tiền</th><th>Nội dung CK</th>
+       <th>Thời gian gửi</th><th>Thời gian duyệt</th><th>Thời gian chờ</th><th>Trạng thái</th><th>Thao tác</th>
+      </tr>
+     </thead>
+     <tbody id="aReqBody"></tbody>
+    </table>
+   </div>
+  </div>
+  <div id="aUsersBox" style="display:none">
+   <input id="aSearch" placeholder="Tìm theo tên đăng nhập..." style="margin-bottom:12px">
+   <div class="twrap"><table><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Số dư</th><th>Tổng nạp duyệt</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="aUsersBody"></tbody></table></div>
+  </div>
+  <div id="aLogsBox" style="display:none">
+   <div class="twrap"><table><thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Loại</th><th>Số tiền</th><th>Ghi chú</th></tr></thead><tbody id="aLogsBody"></tbody></table></div>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+ var mem = {};
+ function readStore(k, def){
+  try {
+   var v = window.localStorage.getItem(k);
+   return v ? JSON.parse(v) : def;
+  } catch (e) {
+   return mem.hasOwnProperty(k) ? mem[k] : def;
+  }
+ }
+ function writeStore(k, v){
+  mem[k] = v;
+  try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+ }
+ function hashStr(str){
+  var h = 2166136261;
+  var s = "hg_salt_" + String(str || "");
+  for (var i = 0; i < s.length; i++){
+   h ^= s.charCodeAt(i);
+   h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+  }
+  return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+ }
+
+ var K_U = "hg_users_v7", K_L = "hg_logs_v7", K_S = "hg_sess_v7", K_R = "hg_dep_req_v7";
+ function $(id){ return document.getElementById(id); }
+ function norm(s){ return String(s || "").trim().toLowerCase(); }
+ function money(n){ return Number(n || 0).toLocaleString("vi-VN") + "đ"; }
+ function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+ }
+ function fmtTime(ts){
+  if (!ts) return "—";
+  return new Date(ts).toLocaleString("vi-VN");
+ }
+ function fmtElapsed(startTs, endTs){
+  if (!startTs) return "—";
+  var diff = Math.max(0, (endTs || Date.now()) - startTs);
+  var sec = Math.floor(diff / 1000);
+  if (sec < 60) return sec + " giây";
+  var min = Math.floor(sec / 60);
+  if (min < 60) return min + " phút " + (sec % 60) + "s";
+  var hr = Math.floor(min / 60);
+  return hr + " giờ " + (min % 60) + "p";
+ }
+ function buildMemo(username){
+  var clean = String(username || "guest")
+   .normalize("NFD")
+   .replace(/[\u0300-\u036f]/g, "")
+   .replace(/[^a-zA-Z0-9_]/g, "")
+   .toUpperCase();
+  return "NAP " + (clean || "GUEST");
+ }
+
+ var toastTimer = null;
+ function toast(msg){
+  var t = $("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+ }
+
+ function getUsers(){
+  var u = readStore(K_U, null);
+  if (!Array.isArray(u) || !u.length){
+   u = [{ username:"admin", role:"admin", passHash:"2cf665ff", balance:0, totalDeposited:0, locked:false }];
+   writeStore(K_U, u);
+  }
+  return u;
+ }
+ function setUsers(u){ writeStore(K_U, u); }
+ function getLogs(){
+  var l = readStore(K_L, []);
+  return Array.isArray(l) ? l : [];
+ }
+ function addLog(username, type, amount, note){
+  var logs = getLogs();
+  logs.unshift({ time: fmtTime(Date.now()), username:username, type:type, amount:amount, note:note });
+  writeStore(K_L, logs.slice(0, 300));
+ }
+ function getReqs(){
+  var r = readStore(K_R, []);
+  return Array.isArray(r) ? r : [];
+ }
+ function setReqs(r){ writeStore(K_R, r); }
+
+ function currentUser(){
+  var s = norm(readStore(K_S, ""));
+  if (!s) return null;
+  var users = getUsers();
+  for (var i = 0; i < users.length; i++){
+   if (norm(users[i].username) === s) return users[i];
+  }
+  return null;
+ }
+ function syncMemo(){
+  var u = currentUser();
+  $("memoText").textContent = buildMemo(u ? u.username : "guest");
+ }
+ function renderMyDeposits(){
+  var box = $("myDeposits");
+  var u = currentUser();
+  if (!u){ box.innerHTML = ""; return; }
+  var mine = getReqs().filter(function(r){ return norm(r.username) === norm(u.username); });
+  if (!mine.length){
+   box.innerHTML = '<div class="empty" style="padding:14px">Chưa có yêu cầu nạp nào.</div>';
+   return;
+  }
+  box.innerHTML = "";
+  mine.slice(0, 8).forEach(function(r){
+   var div = document.createElement("div");
+   div.className = "req-item";
+   var stLabel = r.status === "approved" ? "Đã duyệt" : (r.status === "rejected" ? "Từ chối" : "Chờ duyệt");
+   div.innerHTML =
+    '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
+     '<b>' + money(r.amount) + '</b><span class="badge ' + esc(r.status) + '">' + stLabel + '</span>' +
+    '</div>' +
+    '<div style="color:var(--muted);margin-top:4px">Nội dung CK: <code style="color:var(--gold2)">' + esc(r.memo) + '</code></div>' +
+    '<div style="color:var(--muted)">Gửi lúc: ' + esc(fmtTime(r.createdAt)) +
+    (r.reviewedAt ? ' · Duyệt lúc: ' + esc(fmtTime(r.reviewedAt)) : ' · Chờ xử lý (' + esc(fmtElapsed(r.createdAt, null)) + ')') + '</div>';
+   box.appendChild(div);
+  });
+ }
+ function openDeposit(){
+  if (!currentUser()){ openAuth("login"); toast("Đăng nhập trước khi nạp ví"); return; }
+  syncMemo();
+  $("depNotice").textContent = "";
+  renderMyDeposits();
+  $("depModal").classList.add("open");
+ }
+
+ function openAuth(mode){
+  var isL = mode !== "reg";
+  $("tabLogin").classList.toggle("active", isL);
+  $("tabReg").classList.toggle("active", !isL);
+  $("loginForm").style.display = isL ? "" : "none";
+  $("regForm").style.display = isL ? "none" : "";
+  $("loginErr").textContent = "";
+  $("regErr").textContent = "";
+  $("authModal").classList.add("open");
+ }
+
+ function renderAuth(){
+  var bar = $("authBar");
+  var u = currentUser();
+  syncMemo();
+  bar.innerHTML = "";
+  if (!u){
+   var b = document.createElement("button");
+   b.className = "primary"; b.type = "button"; b.textContent = "Đăng nhập / Đăng ký";
+   b.onclick = function(){ openAuth("login"); };
+   bar.appendChild(b);
+   return;
+  }
+  var chip = document.createElement("div");
+  chip.className = "chip" + (u.role === "admin" ? " admin" : "");
+  chip.innerHTML = '<div class="avatar">' + esc(u.username.charAt(0).toUpperCase()) + '</div>' +
+    '<div class="chip-info"><span class="chip-name">' + esc(u.username) + '</span><span class="chip-bal">' + money(u.balance) + '</span></div>' +
+    '<span class="tag">' + u.role.toUpperCase() + '</span>';
+
+  var dep = document.createElement("button");
+  dep.className = "secondary"; dep.type = "button"; dep.textContent = "+ Nạp QR";
+  dep.onclick = openDeposit;
+
+  var out = document.createElement("button");
+  out.className = "secondary"; out.type = "button"; out.textContent = "Thoát";
+  out.onclick = function(){ writeStore(K_S, ""); renderAuth(); toast("Đã đăng xuất"); };
+
+  bar.appendChild(chip);
+  bar.appendChild(dep);
+  if (u.role === "admin"){
+   var pendingCnt = getReqs().filter(function(r){ return r.status === "pending"; }).length;
+   var adm = document.createElement("button");
+   adm.className = "gold"; adm.type = "button";
+   adm.textContent = "👑 ADMIN" + (pendingCnt ? " (" + pendingCnt + ")" : "");
+   adm.onclick = function(){ renderAdmin(); $("adminModal").classList.add("open"); };
+   bar.appendChild(adm);
+  }
+  bar.appendChild(out);
+ }
+
+ $("sideDepBtn").onclick = openDeposit;
+ var navBtns = document.querySelectorAll(".nav-btn[data-go]");
+ for (var n = 0; n < navBtns.length; n++){
+  navBtns[n].onclick = function(){
+   var target = $(this.getAttribute("data-go"));
+   if (target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+   navBtns.forEach(function(x){ x.classList.remove("active"); });
+   this.classList.add("active");
+  };
+ }
+
+ $("copyMemoBtn").onclick = function(){
+  var txt = $("memoText").textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText){
+   navigator.clipboard.writeText(txt).catch(function(){});
+  }
+  toast("Đã copy nội dung CK: " + txt);
+ };
+
+ var fbBtn = $("fallbackLoginBtn");
+ if (fbBtn) fbBtn.onclick = function(){ openAuth("login"); };
+ $("tabLogin").onclick = function(){ openAuth("login"); };
+ $("tabReg").onclick = function(){ openAuth("reg"); };
+
+ function checkUsername(v){
+  var s = String(v || "").trim();
+  if (!/^[a-zA-Z0-9_]{3,24}$/.test(s)) return "3-24 ký tự (chữ, số, _).";
+  var users = getUsers();
+  for (var i = 0; i < users.length; i++){
+   if (norm(users[i].username) === norm(s)) return "Tên đăng nhập đã tồn tại.";
+  }
+  return "";
+ }
+ $("regUser").oninput = function(){
+  var v = $("regUser").value.trim();
+  var el = $("regUserMsg");
+  if (!v){ el.textContent = ""; return; }
+  var err = checkUsername(v);
+  el.className = err ? "err" : "ok";
+  el.textContent = err || "Tên đăng nhập hợp lệ.";
+ };
+
+ $("regForm").onsubmit = function(e){
+  e.preventDefault();
+  var username = $("regUser").value.trim();
+  var p1 = $("regPass").value, p2 = $("regPass2").value;
+  var err = checkUsername(username);
+  if (err){ $("regErr").textContent = err; return; }
+  if (p1.length < 6){ $("regErr").textContent = "Mật khẩu >= 6 ký tự."; return; }
+  if (p1 !== p2){ $("regErr").textContent = "Mật khẩu không khớp."; return; }
+  var users = getUsers();
+  users.push({ username:username, role:"user", passHash:hashStr(p1), balance:0, totalDeposited:0, locked:false });
+  setUsers(users);
+  writeStore(K_S, norm(username));
+  $("authModal").classList.remove("open");
+  $("regForm").reset();
+  $("regUserMsg").textContent = "";
+  renderAuth();
+  toast("Đăng ký thành công!");
+ };
+
+ $("loginForm").onsubmit = function(e){
+  e.preventDefault();
+  var target = norm($("loginUser").value);
+  var h = hashStr($("loginPass").value);
+  var users = getUsers();
+  var u = null;
+  for (var i = 0; i < users.length; i++){
+   if (norm(users[i].username) === target){ u = users[i]; break; }
+  }
+  if (!u || u.passHash !== h){ $("loginErr").textContent = "Sai tài khoản hoặc mật khẩu."; return; }
+  if (u.locked){ $("loginErr").textContent = "Tài khoản bị khóa."; return; }
+  writeStore(K_S, norm(u.username));
+  $("authModal").classList.remove("open");
+  $("loginForm").reset();
+  renderAuth();
+  toast("Xin chào " + u.username);
+ };
+
+ var amtBtns = document.querySelectorAll(".amt");
+ for (var a = 0; a < amtBtns.length; a++){
+  amtBtns[a].onclick = function(){ $("depAmt").value = this.getAttribute("data-v"); };
+ }
+
+ $("depForm").onsubmit = function(e){
+  e.preventDefault();
+  var cur = currentUser(); if (!cur) return;
+  var amt = Number($("depAmt").value || 0);
+  if (amt < 10000) return;
+  var now = Date.now();
+  var memo = buildMemo(cur.username);
+  var req = {
+   id: "DEP" + String(now).slice(-6),
+   username: cur.username,
+   amount: amt,
+   memo: memo,
+   createdAt: now,
+   reviewedAt: null,
+   reviewedBy: null,
+   status: "pending"
+  };
+  var reqs = getReqs();
+  reqs.unshift(req);
+  setReqs(reqs.slice(0, 300));
+  addLog(cur.username, "TẠO LỆNH NẠP", amt, memo + " · Lúc " + fmtTime(now));
+  $("depNotice").textContent = "Đã gửi lệnh " + req.id + " lúc " + fmtTime(now) + " — Đang chờ Admin duyệt (chưa cộng tiền).";
+  renderAuth();
+  renderMyDeposits();
+  toast("Đã gửi lệnh nạp, chờ Admin duyệt!");
+ };
+
+ function setAdminTab(tab){
+  $("aTabReq").classList.toggle("active", tab === "req");
+  $("aTabUsers").classList.toggle("active", tab === "users");
+  $("aTabLogs").classList.toggle("active", tab === "logs");
+  $("aReqBox").style.display = tab === "req" ? "" : "none";
+  $("aUsersBox").style.display = tab === "users" ? "" : "none";
+  $("aLogsBox").style.display = tab === "logs" ? "" : "none";
+  if (tab === "req") renderAdminReqs();
+  if (tab === "users") renderAdminUsers();
+  if (tab === "logs") renderLogs();
+ }
+ $("aTabReq").onclick = function(){ setAdminTab("req"); };
+ $("aTabUsers").onclick = function(){ setAdminTab("users"); };
+ $("aTabLogs").onclick = function(){ setAdminTab("logs"); };
+ $("aSearch").oninput = renderAdminUsers;
+
+ function reviewDeposit(reqId, decision){
+  var admin = currentUser();
+  if (!admin || admin.role !== "admin") return;
+  var reqs = getReqs();
+  var target = null;
+  for (var i = 0; i < reqs.length; i++){
+   if (reqs[i].id === reqId){ target = reqs[i]; break; }
+  }
+  if (!target || target.status !== "pending"){
+   toast("Yêu cầu đã được xử lý trước đó.");
+   return;
+  }
+  var now = Date.now();
+  target.status = decision === "approve" ? "approved" : "rejected";
+  target.reviewedAt = now;
+  target.reviewedBy = admin.username;
+  setReqs(reqs);
+
+  if (decision === "approve"){
+   var users = getUsers();
+   for (var u = 0; u < users.length; u++){
+    if (norm(users[u].username) === norm(target.username)){
+     users[u].balance = (users[u].balance || 0) + Number(target.amount || 0);
+     users[u].totalDeposited = (users[u].totalDeposited || 0) + Number(target.amount || 0);
+     break;
+    }
+   }
+   setUsers(users);
+   addLog(target.username, "ADMIN DUYỆT NẠP", target.amount, target.id + " · Duyệt lúc " + fmtTime(now));
+   toast("Đã duyệt " + money(target.amount) + " cho " + target.username + " lúc " + fmtTime(now));
+  } else {
+   addLog(target.username, "ADMIN TỪ CHỐI", target.amount, target.id + " · Từ chối lúc " + fmtTime(now));
+   toast("Đã từ chối lệnh " + target.id + " lúc " + fmtTime(now));
+  }
+  renderAuth();
+  renderMyDeposits();
+  renderAdmin();
+ }
+
+ function renderAdmin(){
+  var users = getUsers();
+  var reqs = getReqs();
+  var sumDep = 0, sumBal = 0, pendingCnt = 0;
+  for (var i = 0; i < users.length; i++){
+   sumDep += Number(users[i].totalDeposited || 0);
+   sumBal += Number(users[i].balance || 0);
+  }
+  for (var r = 0; r < reqs.length; r++){
+   if (reqs[r].status === "pending") pendingCnt++;
+  }
+  $("kPending").textContent = pendingCnt;
+  $("kUsers").textContent = users.length;
+  $("kDep").textContent = money(sumDep);
+  $("kBal").textContent = money(sumBal);
+  renderAdminReqs();
+  renderAdminUsers();
+  renderLogs();
+ }
+
+ function renderAdminReqs(){
+  var body = $("aReqBody");
+  var reqs = getReqs();
+  body.innerHTML = reqs.length ? "" : '<tr><td colspan="9">Chưa có yêu cầu nạp nào.</td></tr>';
+  reqs.forEach(function(r){
+   var tr = document.createElement("tr");
+   var stText = r.status === "approved" ? "Đã duyệt" : (r.status === "rejected" ? "Từ chối" : "Chờ duyệt");
+   tr.innerHTML =
+    '<td><code>' + esc(r.id) + '</code></td>' +
+    '<td><b>' + esc(r.username) + '</b></td>' +
+    '<td>' + money(r.amount) + '</td>' +
+    '<td><code style="color:var(--gold2)">' + esc(r.memo) + '</code></td>' +
+    '<td>' + esc(fmtTime(r.createdAt)) + '</td>' +
+    '<td>' + esc(fmtTime(r.reviewedAt)) + '</td>' +
+    '<td>' + esc(fmtElapsed(r.createdAt, r.reviewedAt)) + '</td>' +
+    '<td><span class="badge ' + esc(r.status) + '">' + stText + '</span></td>' +
+    '<td style="display:flex;gap:6px"></td>';
+   var td = tr.lastElementChild;
+   if (r.status === "pending"){
+    var okBtn = document.createElement("button");
+    okBtn.className = "approve"; okBtn.type = "button"; okBtn.textContent = "Duyệt";
+    okBtn.onclick = function(){ reviewDeposit(r.id, "approve"); };
+    var noBtn = document.createElement("button");
+    noBtn.className = "danger"; noBtn.type = "button"; noBtn.textContent = "Từ chối";
+    noBtn.onclick = function(){ reviewDeposit(r.id, "reject"); };
+    td.appendChild(okBtn); td.appendChild(noBtn);
+   } else {
+    td.textContent = r.reviewedBy ? ("Bởi " + r.reviewedBy) : "—";
+   }
+   body.appendChild(tr);
+  });
+ }
+
+ function adj(username, d){
+  var list = getUsers();
+  for (var i = 0; i < list.length; i++){
+   if (norm(list[i].username) === norm(username)){
+    list[i].balance = Math.max(0, (list[i].balance || 0) + d);
+    if (d > 0) list[i].totalDeposited = (list[i].totalDeposited || 0) + d;
+    setUsers(list);
+    addLog(list[i].username, d > 0 ? "ADMIN +" : "ADMIN -", Math.abs(d), "Lúc " + fmtTime(Date.now()));
+    break;
+   }
+  }
+  renderAuth(); renderAdmin();
+  toast("Đã cập nhật " + username);
+ }
+
+ function renderAdminUsers(){
+  var q = norm($("aSearch").value);
+  var body = $("aUsersBody");
+  body.innerHTML = "";
+  getUsers().forEach(function(u){
+   if (q && norm(u.username).indexOf(q) === -1) return;
+   var tr = document.createElement("tr");
+   tr.innerHTML = '<td><b>' + esc(u.username) + '</b></td><td>' + esc(u.role) + '</td><td>' + money(u.balance) + '</td>' +
+     '<td>' + money(u.totalDeposited) + '</td><td>' + (u.locked ? "Khóa" : "OK") + '</td><td style="display:flex;gap:6px"></td>';
+   var td = tr.lastElementChild;
+   var add = document.createElement("button"); add.className="gold"; add.type="button"; add.textContent="+ Tiền";
+   add.onclick = function(){
+    var v = Number(prompt("Nhập số tiền muốn CỘNG cho " + u.username + " (VNĐ):", "50000"));
+    if (v > 0) adj(u.username, v);
+   };
+   var sub = document.createElement("button"); sub.className="secondary"; sub.type="button"; sub.textContent="- Tiền";
+   sub.onclick = function(){
+    var v = Number(prompt("Nhập số tiền muốn TRỪ của " + u.username + " (VNĐ):", "50000"));
+    if (v > 0) adj(u.username, -v);
+   };
+   td.appendChild(add); td.appendChild(sub);
+   if (u.role !== "admin"){
+    var lk = document.createElement("button"); lk.className="secondary"; lk.type="button"; lk.textContent=u.locked?"Mở":"Khóa";
+    lk.onclick = function(){
+     var list = getUsers();
+     for (var j = 0; j < list.length; j++){
+      if (norm(list[j].username) === norm(u.username)){ list[j].locked = !list[j].locked; break; }
+     }
+     setUsers(list); renderAdmin();
+    };
+    var dl = document.createElement("button"); dl.className="danger"; dl.type="button"; dl.textContent="Xóa";
+    dl.onclick = function(){
+     setUsers(getUsers().filter(function(i){ return norm(i.username) !== norm(u.username) || i.role === "admin"; }));
+     renderAdmin();
+    };
+    td.appendChild(lk); td.appendChild(dl);
+   }
+   body.appendChild(tr);
+  });
+ }
+
+ function renderLogs(){
+  var logs = getLogs();
+  var b = $("aLogsBody");
+  b.innerHTML = logs.length ? "" : '<tr><td colspan="5">Chưa có giao dịch.</td></tr>';
+  logs.forEach(function(l){
+   var tr = document.createElement("tr");
+   tr.innerHTML = '<td>' + esc(l.time) + '</td><td>' + esc(l.username) + '</td><td>' + esc(l.type) + '</td><td>' + money(l.amount) + '</td><td>' + esc(l.note) + '</td>';
+   b.appendChild(tr);
+  });
+ }
+
+ var closes = document.querySelectorAll("[data-close]");
+ for (var c = 0; c < closes.length; c++){
+  closes[c].onclick = function(){ $(this.getAttribute("data-close")).classList.remove("open"); };
+ }
+ var backs = document.querySelectorAll(".backdrop");
+ for (var m = 0; m < backs.length; m++){
+  backs[m].onclick = function(e){ if (e.target === this) this.classList.remove("open"); };
+ }
+
+ var epBox = $("episodes"), sel = {};
+ function updateEpCount(){
+  var cnt = Object.keys(sel).length;
+  $("epCount").textContent = "Đã chọn " + cnt + " tập";
+ }
+ for (var i = 1; i <= 12; i++){
+  (function(num){
+   var b = document.createElement("button");
+   b.type = "button"; b.className = "ep"; b.textContent = "Tập " + num;
+   b.onclick = function(){
+    if (sel[num]){ delete sel[num]; b.classList.remove("active"); }
+    else { sel[num] = true; b.classList.add("active"); }
+    updateEpCount();
+   };
+   epBox.appendChild(b);
+  })(i);
+ }
+ $("selectAll").onclick = function(){
+  var btns = epBox.querySelectorAll(".ep");
+  for (var i = 0; i < btns.length; i++){ sel[i+1] = true; btns[i].classList.add("active"); }
+  updateEpCount();
+ };
+ $("clearAll").onclick = function(){
+  sel = {};
+  var btns = epBox.querySelectorAll(".ep");
+  for (var i = 0; i < btns.length; i++){ btns[i].classList.remove("active"); }
+  updateEpCount();
+ };
+ $("videoInput").onchange = function(){
+  var f = $("videoInput").files[0];
+  $("fileName").textContent = f ? f.name : "Chưa chọn video";
+ };
+ $("searchForm").onsubmit = function(e){
+  e.preventDefault();
+  $("results").innerHTML = '<div class="empty">Chưa cấu hình API backend.</div>';
+ };
+
+ renderAuth();
+})();
+</script>
+</body>
+</html>
